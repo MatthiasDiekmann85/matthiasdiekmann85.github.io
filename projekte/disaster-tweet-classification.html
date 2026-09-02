@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katastrophenmeldungen in Tweets erkennen — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Leakage-arme Modellierung mit Out-of-Fold-Schwellenwahl. Der Recall wird bewusst gegen Precision eingetauscht, damit echte Meldungen nicht uebersehen werden.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Natural Language Processing</p>
+<h1>Katastrophenmeldungen in Tweets erkennen</h1>
+<div class="page-head__meta">
+<span><strong>0,82</strong> &middot; Recall der positiven Klasse bei Zielvorgabe 0,80</span>
+<span><a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
+<p>Dieses NLP-Projekt klassifiziert englischsprachige Tweets danach, ob sie sich auf ein reales Katastrophenereignis beziehen (<code>target=1</code>) oder nicht (<code>target=0</code>). Der Schwerpunkt liegt auf einer nachvollziehbaren, leakage-armen Modellierung und auf hohem Recall für die positive Klasse, damit möglichst wenige echte Katastrophenmeldungen übersehen werden.</p>
+<h2 id="ergebnis">Ergebnis</h2>
+<p>Das finale Modell kombiniert Word-Bigrams als Bag-of-Words-Repräsentation mit logistischer Regression. Hyperparameter und Entscheidungsschwelle wurden ausschließlich auf den Trainingsdaten per stratifizierter Cross-Validation beziehungsweise Out-of-Fold-Vorhersagen bestimmt. Der Holdout-Split wurde einmalig für den Abschlusscheck verwendet.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Metrik auf dem Holdout-Set</th>
+<th style="text-align: right;">Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall, <code>target=1</code></td>
+<td style="text-align: right;"><strong>0,8213</strong></td>
+</tr>
+<tr>
+<td>Precision, <code>target=1</code></td>
+<td style="text-align: right;">0,6469</td>
+</tr>
+<tr>
+<td>F1-Score, <code>target=1</code></td>
+<td style="text-align: right;">0,7238</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align: right;">0,7328</td>
+</tr>
+<tr>
+<td>False Negatives / True Positives</td>
+<td style="text-align: right;">114 / 524</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der niedrigere Klassifikationsschwellwert von <code>0,3268</code> erreicht das festgelegte Recall-Ziel von mindestens <code>0,80</code>. Der bewusste Preis dafür sind zusätzliche False Positives. Die vollständigen aggregierten Werte stehen unter <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/tree/main/results">results</a>.</p>
+<p><img alt="Out-of-Fold Confusion Matrix der Baseline bei Standardschwelle 0,5" src="../assets/projekte/disaster-tweet-classification/confusion_matrix_oof_baseline.png" /></p>
+<p><em>Die Grafik zeigt die Out-of-Fold-Baseline bei Schwelle 0,5. Das oben berichtete Holdout-Ergebnis verwendet die ausschließlich auf OOF-Daten gewählte Schwelle 0,3268.</em></p>
+<h2 id="methodik">Methodik</h2>
+<ol>
+<li>Datenqualität prüfen und identische beziehungsweise widersprüchlich gelabelte Texte vor dem Split bereinigen.</li>
+<li>Reproduzierbaren, stratifizierten 80/20-Holdout-Split mit Seed 42 erzeugen.</li>
+<li>Tweets minimal normalisieren, URLs, Mentions und Hashtags als Signal erhalten sowie Stopwörter und Lemmatisierung anwenden.</li>
+<li>Bag of Words und TF-IDF auf Wort- und Zeichenebene per fünfteiliger Cross-Validation vergleichen.</li>
+<li>Multinomial Naive Bayes und logistische Regression unter derselben Validierungsstrategie vergleichen.</li>
+<li>Logistische Regression per Grid Search optimieren und die Entscheidungsschwelle mit Out-of-Fold-Wahrscheinlichkeiten festlegen.</li>
+<li>Das finale Setup genau einmal auf dem unberührten Holdout-Set bewerten.</li>
+</ol>
+<h2 id="projektstruktur">Projektstruktur</h2>
+<pre><code class="language-text">.
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
+├── notebooks/
+│   └── nlp_disaster_tweets.ipynb
+├── data/
+│   └── README.md
+├── results/
+│   ├── metrics.json
+│   ├── classification_report_holdout.txt
+│   ├── confusion_matrix_holdout.csv
+│   └── weitere aggregierte Modellvergleiche
+├── tests/
+│   └── test_repository_contract.py
+└── requirements.txt
+</code></pre>
+<p>Das Notebook ist der vollständig ausgeführte finale Projektstand aus Google Colab. Private Kursunterlagen, Arbeitsstände, Bewertungsfeedback, Rohdaten und zeilenweise Vorhersagen sind bewusst nicht Teil dieses öffentlichen Projektordners.</p>
+<p>Für die Portfolio-Fassung wurden ausschließlich ein kursinterner Download-Link und sieben gespeicherte Tabellenausgaben mit einzelnen Tweets beziehungsweise zeilenweisen Vorhersagen entfernt. Analysecode, Ausführungszähler, aggregierte Ergebnisse und Modellentscheidungen entsprechen dem finalen Projektstand.</p>
+<h2 id="ausführen">Ausführen</h2>
+<p>Die reproduzierbare Referenzumgebung des finalen Runs war Python 3.12.12 mit den in <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/blob/main/requirements.txt">requirements.txt</a> dokumentierten Kernbibliotheken.</p>
+<pre><code class="language-bash">python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre>
+<p>Das Notebook verwendet die Colab-Dateiauswahl. Für eine erneute Ausführung:</p>
+<ol>
+<li>Das Notebook in Google Colab öffnen.</li>
+<li>Den offiziellen Kaggle-Datensatz herunterladen.</li>
+<li>Beim Datei-Dialog <code>train.csv</code> auswählen.</li>
+<li>Alle Zellen von oben nach unten ausführen.</li>
+</ol>
+<p>Hinweise zur Datenquelle stehen unter <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/blob/main/data/README.md">data/README.md</a>. Das Notebook benötigt mindestens die Spalten <code>text</code> und <code>target</code>.</p>
+<h2 id="datenquelle">Datenquelle</h2>
+<p>Verwendet wurde der Datensatz der Kaggle-Challenge <a href="https://www.kaggle.com/competitions/nlp-getting-started">Natural Language Processing with Disaster Tweets</a>. Die Daten werden in diesem Repository nicht weiterverteilt.</p>
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li>Kurze Tweets liefern oft zu wenig Kontext; Begriffe wie <em>fire</em> oder <em>explosion</em> können wörtlich oder metaphorisch gemeint sein.</li>
+<li>Der Recall-Fokus reduziert False Negatives, erzeugt aber mehr Fehlalarme.</li>
+<li>Die Schwellenwahl erfüllt ein vorab definiertes Recall-Ziel, ersetzt jedoch keine fachliche Kostenmatrix oder Kalibrierungsanalyse.</li>
+<li>Das Notebook bildet den finalen Colab-Projektstand ab und ist noch kein produktiver Inferenzdienst.</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

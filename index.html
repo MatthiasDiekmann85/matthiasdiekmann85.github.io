@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-Science-Portfolio — Matthias Diekmann</title>
+<meta name="description" content="Fuenf abgeschlossene Data-Science-Projekte von Matthias Diekmann: Machine Learning, NLP, Computer Vision, explorative Datenanalyse und Segmentierung.">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.svg">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="index.html#projekte">Projekte</a> <a href="index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="hero">
+<div class="shell">
+<p class="hero__claim">Data &middot; AI &middot; Automation</p>
+<h1>Data Science, nachvollziehbar belegt</h1>
+<p class="hero__lead">Ich bin Matthias Diekmann. Hier liegen fuenf abgeschlossene Projekte aus meiner Data-Science-Ausbildung — jedes mit dokumentierter Methodik, gepruefter Datenherkunft, offen benannten Grenzen und automatisch getesteten Repositorien.</p>
+<p class="hero__actions"><a class="button button--primary" href="#projekte">Projekte ansehen</a><a class="button button--ghost" href="https://github.com/MatthiasDiekmann85">GitHub-Profil</a></p>
+</div>
+</section>
+<section class="section shell" id="projekte">
+<div class="section__head">
+<h2>Projekte</h2>
+<p>Jedes Projekt ist ein eigenstaendiges, oeffentliches Repository mit Notebook, aggregierten Ergebnissen und einem automatisierten Repository-Vertrag. Die Kennzahl auf der Kachel stammt aus dem jeweils dokumentierten Lauf.</p>
+</div>
+<ul class="project-grid">
+<li class="project-card">
+  <p class="project-card__kicker">Machine Learning</p>
+  <h3 class="project-card__title"><a href="projekte/vehicle-silhouette-classification.html">Fahrzeugklassifikation aus Silhouettenmerkmalen</a></h3>
+  <p class="metric">
+    <span class="metric__value">97,06 %</span>
+    <span class="metric__label">Holdout-Accuracy der SVM mit RBF-Kernel</span>
+  </p>
+  <p class="project-card__desc">Vier ueberwachte Verfahren im direkten Vergleich, dazu PCA, K-Means und DBSCAN auf derselben Datenbasis ohne Zielvariable.</p>
+  <ul class="chips"><li class="chip">scikit-learn</li><li class="chip">SVM</li><li class="chip">Random Forest</li><li class="chip">PCA</li><li class="chip">K-Means</li><li class="chip">DBSCAN</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/vehicle-silhouette-classification.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Natural Language Processing</p>
+  <h3 class="project-card__title"><a href="projekte/disaster-tweet-classification.html">Katastrophenmeldungen in Tweets erkennen</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,82</span>
+    <span class="metric__label">Recall der positiven Klasse bei Zielvorgabe 0,80</span>
+  </p>
+  <p class="project-card__desc">Leakage-arme Modellierung mit Out-of-Fold-Schwellenwahl. Der Recall wird bewusst gegen Precision eingetauscht, damit echte Meldungen nicht uebersehen werden.</p>
+  <ul class="chips"><li class="chip">scikit-learn</li><li class="chip">NLTK</li><li class="chip">Bag of Words</li><li class="chip">TF-IDF</li><li class="chip">Logistische Regression</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/disaster-tweet-classification.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Explorative Datenanalyse</p>
+  <h3 class="project-card__title"><a href="projekte/car-msrp-analysis.html">Preisbildung im Fahrzeugmarkt</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,83</span>
+    <span class="metric__label">Spearman-Korrelation Motorleistung zu Preis</span>
+  </p>
+  <p class="project-card__desc">11.090 Fahrzeuge der Baujahre 1995 bis 2017: Datenbereinigung, Feature Engineering und drei Korrelationsmasse im Vergleich.</p>
+  <ul class="chips"><li class="chip">pandas</li><li class="chip">NumPy</li><li class="chip">seaborn</li><li class="chip">Matplotlib</li><li class="chip">EDA</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/car-msrp-analysis.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Computer Vision</p>
+  <h3 class="project-card__title"><a href="projekte/cifar10-transfer-learning.html">Transfer Learning auf CIFAR-10</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,6118</span>
+    <span class="metric__label">Test-Accuracy — eingefrorene Basis schlaegt Fine-Tuning</span>
+  </p>
+  <p class="project-card__desc">ResNet50 mit ImageNet-Gewichten. Das Fine-Tuning der letzten 100 Layer verschlechtert das Ergebnis um 4,25 Prozentpunkte; die Fehleranalyse zeigt, woran es liegt.</p>
+  <ul class="chips"><li class="chip">TensorFlow</li><li class="chip">Keras</li><li class="chip">ResNet50</li><li class="chip">Transfer Learning</li><li class="chip">Augmentierung</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/cifar10-transfer-learning.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Abschlussprojekt</p>
+  <h3 class="project-card__title"><a href="projekte/traveltide-customer-segmentation.html">Kundensegmentierung fuer ein Bonusprogramm</a></h3>
+  <p class="metric">
+    <span class="metric__value">5.998</span>
+    <span class="metric__label">aktive Kund:innen in drei Segmenten</span>
+  </p>
+  <p class="project-card__desc">Relationale Reise- und Sitzungsdaten werden zu Merkmalen auf Kundenebene verdichtet, per PCA reduziert und mit KMeans segmentiert. Inklusive Abschlusspraesentation.</p>
+  <ul class="chips"><li class="chip">SQL</li><li class="chip">pandas</li><li class="chip">PCA</li><li class="chip">KMeans</li><li class="chip">Segmentierung</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/traveltide-customer-segmentation.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation">Repository</a>
+  </p>
+</li>
+</ul>
+</section>
+<section class="section shell" id="kontakt">
+<div class="section__head">
+<h2>Arbeitsweise und Kontakt</h2>
+<p>Die Projekte entstanden im Rahmen einer Data-Science-Fortbildung. Sie zeigen bewusst auch, wo ein Ansatz an Grenzen stoesst: Jedes README benennt Annahmen, methodische Schwaechen und die naechsten sinnvollen Schritte.</p>
+</div>
+<p class="note">Rohdaten sind in keinem Repository enthalten. Herkunft, Lizenzlage und Pruefsummen der verwendeten Datensaetze sind je Projekt dokumentiert.</p>
+<p style="margin-top:var(--space-6)"><a class="button button--primary" href="https://github.com/MatthiasDiekmann85">Alle Repositories auf GitHub</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

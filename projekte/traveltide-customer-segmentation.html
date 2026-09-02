@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundensegmentierung fuer ein Bonusprogramm — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Relationale Reise- und Sitzungsdaten werden zu Merkmalen auf Kundenebene verdichtet, per PCA reduziert und mit KMeans segmentiert. Inklusive Abschlusspraesentation.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Abschlussprojekt</p>
+<h1>Kundensegmentierung fuer ein Bonusprogramm</h1>
+<div class="page-head__meta">
+<span><strong>5.998</strong> &middot; aktive Kund:innen in drei Segmenten</span>
+<span><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
+<p>Dieses Portfolio-Projekt untersucht, wie sich aktive Kund:innen einer fiktiven E‑Booking-Plattform anhand ihres Nutzungs- und Buchungsverhaltens segmentieren lassen. Ziel ist eine datenbasierte Grundlage für ein Bonusprogramm: Die Analyse führt relationale Reise- und Sitzungsdaten zusammen, erstellt Merkmale auf Kundenebene, reduziert den Merkmalsraum mit PCA und bildet anschließend Segmente mit KMeans.</p>
+<h2 id="finale-abgabeartefakte">Finale Abgabeartefakte</h2>
+<p>Die bewerteten Projektbestandteile bleiben als zusammengehöriges Paket erhalten:</p>
+<ul>
+<li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/notebooks/traveltide_customer_segmentation.ipynb">Finales Notebook</a></li>
+<li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/presentation/TravelTide_Rewards_Presentation.pdf">Präsentation</a></li>
+<li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/docs/Projektzusammenfassung_TravelTide.pdf">Projektzusammenfassung</a></li>
+<li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/docs/README_TravelTide_Bonusprogramm.pdf">PDF-README zum Bonusprogramm</a></li>
+</ul>
+<p>Die drei PDFs wurden byteidentisch aus dem finalen Projektordner übernommen. Im Notebook wurde ausschließlich die eingebettete Datenbankkonfiguration sicher ersetzt; Details stehen unter <a href="#veröffentlichungshinweis">Veröffentlichungshinweis</a>.</p>
+<h2 id="zentrale-ergebnisse">Zentrale Ergebnisse</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kennzahl</th>
+<th style="text-align: right;">Gespeichertes Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktive Kund:innen</td>
+<td style="text-align: right;">5.998</td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td style="text-align: right;">49.211</td>
+</tr>
+<tr>
+<td>Trips</td>
+<td style="text-align: right;">16.099</td>
+</tr>
+<tr>
+<td>PCA-Komponenten für mindestens 95 % Varianz</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Bestes <code>k</code> nach Silhouette</td>
+<td style="text-align: right;"><strong>3</strong> (<code>0,194</code>)</td>
+</tr>
+<tr>
+<td>Für die Business-Analyse gewähltes <code>k</code></td>
+<td style="text-align: right;"><strong>5</strong> (<code>0,142</code>)</td>
+</tr>
+<tr>
+<td>Kleinstes Cluster bei <code>k = 5</code></td>
+<td style="text-align: right;">86 Personen (<code>1,4 %</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Cluster</th>
+<th style="text-align: right;">Anzahl</th>
+<th style="text-align: right;">Anteil</th>
+<th style="text-align: right;">Booking Share</th>
+<th style="text-align: right;">Ø Trips</th>
+<th style="text-align: right;">Ø Flugumsatz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.183</td>
+<td style="text-align: right;">19,7 %</td>
+<td style="text-align: right;">0,08</td>
+<td style="text-align: right;">1,05</td>
+<td style="text-align: right;">325,95 USD</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">451</td>
+<td style="text-align: right;">7,5 %</td>
+<td style="text-align: right;">0,53</td>
+<td style="text-align: right;">3,36</td>
+<td style="text-align: right;">2.309,21 USD</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.718</td>
+<td style="text-align: right;">28,6 %</td>
+<td style="text-align: right;">0,53</td>
+<td style="text-align: right;">4,36</td>
+<td style="text-align: right;">1.684,03 USD</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.560</td>
+<td style="text-align: right;">42,7 %</td>
+<td style="text-align: right;">0,30</td>
+<td style="text-align: right;">2,40</td>
+<td style="text-align: right;">923,99 USD</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">1,4 %</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">2,13</td>
+<td style="text-align: right;">11.251,28 USD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die statistische Modellselektion spricht für drei Cluster. Im Projekt wurde dennoch eine Fünf-Cluster-Lösung gewählt, um differenziertere Bonus- und Marketinghypothesen abzuleiten. Der fachliche Gewinn an Granularität geht mit geringerer Trennschärfe und einem sehr kleinen, ausgabenstarken Cluster einher. Die Segmentierung ist deshalb als explorative Entscheidungsgrundlage zu verstehen.</p>
+<p><img alt="Silhouette-Score für k = 3 bis 10" src="../assets/projekte/traveltide-customer-segmentation/model_selection_silhouette.png" /></p>
+<h2 id="bonusprogramm">Bonusprogramm</h2>
+<p>Die passenden Phase‑7‑Exporte bestätigen für alle 5.998 Kund:innen dieselben Clusterzuordnungen wie der gespeicherte finale Notebook-Lauf. Auch die Perk-Zuordnung ist zeilenweise konsistent:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Cluster</th>
+<th>Vorgesehener Vorteil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>Kostenloses Aufgabegepäck</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Exklusive Rabatte</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Eine kostenlose Hotelnacht bei Flugbuchung</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Keine Stornierungsgebühren</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Kostenlose Hotelmahlzeit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die vollständigen Nutzer- und Perk-Exporte werden wegen der nicht belegten öffentlichen Weitergabelizenz nicht veröffentlicht. Der <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/consistency_report.json">Konsistenzbericht</a> hält Quell-Hashes, Zeilenzahlen, Clustergrößen und alle ausgeführten Zuordnungsprüfungen maschinenlesbar fest.</p>
+<h2 id="methodik">Methodik</h2>
+<ol>
+<li>Aktive Kohorte mit mehr als sieben Sessions seit dem 4. Januar 2023 per SQL bilden.</li>
+<li>Sessions, Buchungen, Stornierungen, Rabatte sowie Flug- und Hotelmerkmale prüfen und bereinigen.</li>
+<li>Verhaltens-, Reise- und Profilmerkmale auf Kundenebene aggregieren.</li>
+<li>Fehlende Modellwerte mit <code>0</code> auffüllen und 26 Merkmale standardisieren.</li>
+<li>Den Merkmalsraum per PCA auf 15 Komponenten reduzieren.</li>
+<li>KMeans für <code>k = 3…10</code> mit <code>random_state=42</code> und <code>n_init=10</code> vergleichen.</li>
+<li>Die statistisch beste Drei-Cluster-Lösung einer fachlich feineren Fünf-Cluster-Lösung gegenüberstellen.</li>
+<li>Fünf kundenzentrierte Vorteile aus den gespeicherten Clusterprofilen ableiten.</li>
+</ol>
+<p>Die Modellparameter stehen in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/model_parameters.json">results/model_parameters.json</a>, die Modellselektion in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/model_selection.csv">results/model_selection.csv</a> und die aggregierten Clusterprofile in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/cluster_summary.csv">results/cluster_summary.csv</a>.</p>
+<p><img alt="Kumulative erklärte Varianz der PCA" src="../assets/projekte/traveltide-customer-segmentation/pca_explained_variance.png" /></p>
+<h2 id="datenquelle">Datenquelle</h2>
+<p>TravelTide ist eine fiktive Lernfallstudie aus einem Masterschool-Mastery-Projekt. Die <a href="https://fs.masterschool.com/hubfs/Data%20SYLLABUS%20Feb2023.pdf">öffentliche Programmbeschreibung</a> beschreibt Mastery-Projekte als praktische Portfolioarbeiten, stellt für diesen konkreten Datensatz jedoch keine öffentliche Downloadquelle oder Weitergabelizenz bereit.</p>
+<p>Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenweisen Nutzer-, Cluster- und Perk-Dateien. Das benötigte Schema, die geprüften Quellartefakte, ihre Hashes und Hinweise zur autorisierten Ausführung sind in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<h2 id="projektstruktur">Projektstruktur</h2>
+<pre><code class="language-text">.
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
+├── README.md
+├── requirements.txt
+├── notebooks/
+│   └── traveltide_customer_segmentation.ipynb
+├── data/
+│   └── README.md
+├── docs/
+│   ├── Projektzusammenfassung_TravelTide.pdf
+│   └── README_TravelTide_Bonusprogramm.pdf
+├── presentation/
+│   └── TravelTide_Rewards_Presentation.pdf
+├── results/
+│   ├── metrics.json
+│   ├── model_parameters.json
+│   ├── model_selection.csv
+│   ├── cluster_summary.csv
+│   ├── consistency_report.json
+│   └── drei aggregierte Modellgrafiken
+└── tests/
+    └── test_repository_contract.py
+</code></pre>
+<h2 id="installation-und-ausführung">Installation und Ausführung</h2>
+<p>Empfohlen ist Python 3.11 oder 3.12. Der gespeicherte Lauf dokumentiert exakte Versionen für pandas, NumPy, Matplotlib, GeoPandas, Shapely und Cartopy; diese stehen fest in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/requirements.txt">requirements.txt</a>. Für weitere verwendete Pakete sind kompatible Versionsbereiche angegeben, weil kein vollständiger Environment-Lock des Abgabelaufs vorliegt.</p>
+<pre><code class="language-bash">python -m venv .venv
+python -m pip install -r requirements.txt
+jupyter lab notebooks/traveltide_customer_segmentation.ipynb
+</code></pre>
+<p>Unter Windows wird die Umgebung mit <code>.venv\Scripts\Activate.ps1</code>, unter Linux und macOS mit <code>source .venv/bin/activate</code> aktiviert.</p>
+<p>Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindungszelle folgende Umgebungsvariablen:</p>
+<ul>
+<li><code>TT_DB_USER</code></li>
+<li><code>TT_DB_HOST</code></li>
+<li><code>TT_DB_NAME</code></li>
+<li><code>TT_DB_PASSWORD</code></li>
+<li>optional <code>TT_DB_SSLMODE</code> mit dem Standard <code>require</code></li>
+</ul>
+<p>Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen. Für die Portfolio-Aufbereitung wurde das Notebook nicht neu ausgeführt.</p>
+<p>Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:</p>
+<pre><code class="language-bash">python -m unittest discover -s tests -v
+</code></pre>
+<h2 id="veröffentlichungshinweis">Veröffentlichungshinweis</h2>
+<p>Das öffentliche Notebook bewahrt alle 248 Zellen, die Ausführungszähler der 110 Codezellen und sämtliche fachlichen Ausgaben des bewerteten Finalstands. Dazu gehören Beispielkund:innen der Aufgabenstellung, Tabellen- und Datenbeispiele, Personas, Briefing-Bilder, Scatterplots, Heatmap, Karte, Warn- und Laufzeitausgaben sowie Colab-Downloads.</p>
+<p>Geändert wurde nur Zelle 17: Das eingebettete Datenbank-Credential und interne Verbindungswerte wurden durch Umgebungsvariablen und <code>SQLAlchemy.URL.create</code> ersetzt. Der Ausführungszähler und die unkritische gespeicherte Verbindungsausgabe blieben erhalten. Keine Ausgabe wurde geleert; alle anderen Zellen sind in Quelle, Metadaten und Outputs identisch zum bewerteten Notebook. Die Prüfhashes stehen in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/metrics.json">results/metrics.json</a>.</p>
+<h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
+<ul>
+<li>Der gespeicherte Lauf wurde mangels vollständigem Environment-Lock und öffentlichem Datenzugang nicht reproduziert.</li>
+<li>KMeans bevorzugt näherungsweise kompakte Cluster; Stabilität über Seeds, Resampling und alternative Verfahren ist nicht belegt.</li>
+<li><code>k = 5</code> ist fachlich motiviert, nach Silhouette aber schwächer als <code>k = 3</code>.</li>
+<li>Cluster 4 umfasst nur 1,4 % der Kohorte und ist stark durch sehr hohe Flugpreise und Ausgaben geprägt.</li>
+<li>Die finalen Phase‑7‑Exporte sind konsistent; gleichnamige Dateien im Ergebnisordner des Projektarchivs stammen nachweislich aus einem anderen Lauf und wurden nicht verwendet.</li>
+<li>Vor einem Rollout sind Kostenmodell, Segmentstabilität, faire Behandlung demografischer Merkmale und kontrollierte A/B-Tests erforderlich.</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

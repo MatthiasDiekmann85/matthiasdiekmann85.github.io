@@ -1,0 +1,61 @@
+{
+  "owner": "MatthiasDiekmann85",
+  "site_title": "Data-Science-Portfolio — Matthias Diekmann",
+  "projects": [
+    {
+      "slug": "vehicle-silhouette-classification",
+      "repo": "vehicle-silhouette-classification",
+      "source": "../DS_MachineLearning_Projekt",
+      "kicker": "Machine Learning",
+      "title": "Fahrzeugklassifikation aus Silhouettenmerkmalen",
+      "metric_value": "97,06 %",
+      "metric_label": "Holdout-Accuracy der SVM mit RBF-Kernel",
+      "summary": "Vier ueberwachte Verfahren im direkten Vergleich, dazu PCA, K-Means und DBSCAN auf derselben Datenbasis ohne Zielvariable.",
+      "chips": ["scikit-learn", "SVM", "Random Forest", "PCA", "K-Means", "DBSCAN"]
+    },
+    {
+      "slug": "disaster-tweet-classification",
+      "repo": "disaster-tweet-classification",
+      "source": "../DS_NLP_Projekt",
+      "kicker": "Natural Language Processing",
+      "title": "Katastrophenmeldungen in Tweets erkennen",
+      "metric_value": "0,82",
+      "metric_label": "Recall der positiven Klasse bei Zielvorgabe 0,80",
+      "summary": "Leakage-arme Modellierung mit Out-of-Fold-Schwellenwahl. Der Recall wird bewusst gegen Precision eingetauscht, damit echte Meldungen nicht uebersehen werden.",
+      "chips": ["scikit-learn", "NLTK", "Bag of Words", "TF-IDF", "Logistische Regression"]
+    },
+    {
+      "slug": "car-msrp-analysis",
+      "repo": "car-msrp-analysis",
+      "source": "../DS_PythonDA_Projekt",
+      "kicker": "Explorative Datenanalyse",
+      "title": "Preisbildung im Fahrzeugmarkt",
+      "metric_value": "0,83",
+      "metric_label": "Spearman-Korrelation Motorleistung zu Preis",
+      "summary": "11.090 Fahrzeuge der Baujahre 1995 bis 2017: Datenbereinigung, Feature Engineering und drei Korrelationsmasse im Vergleich.",
+      "chips": ["pandas", "NumPy", "seaborn", "Matplotlib", "EDA"]
+    },
+    {
+      "slug": "cifar10-transfer-learning",
+      "repo": "cifar10-transfer-learning",
+      "source": "../DS_ComputerVision_Projekt",
+      "kicker": "Computer Vision",
+      "title": "Transfer Learning auf CIFAR-10",
+      "metric_value": "0,6118",
+      "metric_label": "Test-Accuracy — eingefrorene Basis schlaegt Fine-Tuning",
+      "summary": "ResNet50 mit ImageNet-Gewichten. Das Fine-Tuning der letzten 100 Layer verschlechtert das Ergebnis um 4,25 Prozentpunkte; die Fehleranalyse zeigt, woran es liegt.",
+      "chips": ["TensorFlow", "Keras", "ResNet50", "Transfer Learning", "Augmentierung"]
+    },
+    {
+      "slug": "traveltide-customer-segmentation",
+      "repo": "traveltide-customer-segmentation",
+      "source": "../DS_Mastery_Projekt",
+      "kicker": "Abschlussprojekt",
+      "title": "Kundensegmentierung fuer ein Bonusprogramm",
+      "metric_value": "5.998",
+      "metric_label": "aktive Kund:innen in drei Segmenten",
+      "summary": "Relationale Reise- und Sitzungsdaten werden zu Merkmalen auf Kundenebene verdichtet, per PCA reduziert und mit KMeans segmentiert. Inklusive Abschlusspraesentation.",
+      "chips": ["SQL", "pandas", "PCA", "KMeans", "Segmentierung"]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+/* ==========================================================================
+   MD Decision Systems — Design Tokens (CSS Custom Properties) · FINAL
+   Single source of truth for the consolidated Corporate Design.
+   Palette: Marken-Navy + Tiefblau/Signalblau + Mehrwert-Orange on Slate neutrals.
+   All core contrasts WCAG 2.2 AA verified (see docs/07_color-system.md).
+   Consume SEMANTIC tokens (--color-*, --text-*, --surface-*) in product code.
+   Form language: small radii, fine/no shadows — no soft XL shadows.
+   ========================================================================== */
+
+:root {
+  /* ---- Tier 1: primitives (reference only; avoid in components) ---- */
+
+  /* Brand expression palette (named brand colours) */
+  --brand-navy:#0B1D33;        /* Primärfläche, Hero */
+  --brand-tiefblau:#1E4A7A;    /* Data·01, Aktion/Link auf Hell */
+  --brand-signalblau:#5FA8D3;  /* Data·02, Akzent auf Navy */
+  --brand-orange:#FF8A3D;      /* Mehrwert-Orange — Akzent (Flächen / auf Navy) */
+  --brand-sand:#DCCDB3;        /* weicher Neutralton */
+  --brand-paper:#F2F4F7;       /* Seitenhintergrund */
+  --brand-ink:#1A1A1A;         /* Text / Monochrom */
+
+  /* Navy ramp */
+  --navy-700:#163359; --navy-800:#0F2747; --navy-900:#0B1D33; --navy-950:#07121F;
+
+  /* Blue ramp (tief → signal) */
+  --blue-900:#0D2E66; --blue-800:#14459E; --blue-700:#1A54C2; --blue-600:#1E4A7A;
+  --blue-500:#2F6B9D; --blue-400:#3E7EAE; --blue-300:#5FA8D3; --blue-200:#8CC6E8; --blue-100:#B8D8EA;
+
+  /* Orange ramp */
+  --orange-50:#FFF2E8; --orange-100:#FFE0CC; --orange-200:#FFBE99; --orange-300:#FF9C5C;
+  --orange-400:#FB8128; --orange-500:#FF8A3D; --orange-600:#C95C09; --orange-700:#A14906;
+
+  /* Slate neutrals (navy-tinted) */
+  --slate-0:#FFFFFF;  --slate-25:#F6F8FB; --slate-50:#EDF1F7; --slate-100:#DFE5EE;
+  --slate-200:#C5CFDD; --slate-300:#9FAEC4; --slate-400:#71839E; --slate-500:#51647F;
+  --slate-600:#3B4B62; --slate-700:#29374B; --slate-800:#1A2434; --slate-900:#111B29; --slate-950:#0A111C;
+
+  /* Status / dataviz primitives */
+  --green-600:#108A5E; --green-700:#0A6B4A; --amber-600:#B5740A; --amber-700:#9A5B06;
+  --red-600:#CC2E3A; --red-700:#A8222C; --teal-600:#0E8C8C; --violet-600:#6E45C9; --magenta-600:#B83291;
+
+  /* ---- Tier 2: semantic — brand & action ---- */
+  --color-brand-navy:var(--brand-navy);
+  --color-brand-primary:var(--brand-tiefblau);
+  --color-brand-accent:var(--brand-orange);
+  --color-action-primary:var(--brand-tiefblau);        /* white text 9.07:1 */
+  --color-action-primary-hover:var(--navy-800);
+  --color-action-primary-active:var(--navy-900);
+  --color-action-primary-on:var(--slate-0);
+  --color-action-secondary:var(--slate-0);
+  --color-action-secondary-border:var(--slate-200);
+  --color-action-danger:var(--red-600);
+  --color-action-danger-hover:var(--red-700);
+
+  /* accent (orange) — usage-restricted by contrast */
+  --color-accent-fill:var(--brand-orange);   /* fills/bars/charts; NOT small text on white */
+  --color-accent-text:var(--orange-700);     /* accent as text on white (5.5:1) */
+  --color-accent-on-navy:var(--brand-orange);/* accent text/icon on navy (7.2:1) */
+
+  /* surfaces */
+  --surface-page:var(--brand-paper);
+  --surface-default:var(--slate-0);
+  --surface-raised:var(--slate-0);
+  --surface-sunken:var(--slate-50);
+  --surface-muted:var(--slate-50);
+  --surface-inverse:var(--brand-navy);
+  --surface-sand:var(--brand-sand);
+  --surface-brand-subtle:#E8F1FB;
+  --surface-accent-subtle:var(--orange-50);
+
+  /* Theme exports for component boundaries such as Shadow DOM. These names
+     never point back to --surface-* and therefore cannot form alias cycles. */
+  --theme-surface-page:var(--brand-paper);
+  --theme-surface-default:var(--slate-0);
+  --theme-surface-raised:var(--slate-0);
+  --theme-surface-sunken:var(--slate-50);
+  --theme-surface-muted:var(--slate-50);
+  --theme-surface-brand-subtle:#E8F1FB;
+  --theme-surface-accent-subtle:var(--orange-50);
+  --theme-text-primary:var(--brand-ink);
+  --theme-text-secondary:var(--slate-700);
+  --theme-text-muted:var(--slate-500);
+  --theme-border-default:var(--slate-200);
+  --theme-border-subtle:var(--slate-100);
+  --theme-action-primary:var(--brand-tiefblau);
+  --theme-warning-text:var(--amber-700);
+  --theme-danger-text:var(--red-700);
+
+  /* text */
+  --text-primary:var(--brand-ink);
+  --text-secondary:var(--slate-700);
+  --text-muted:var(--slate-500);
+  --text-disabled:var(--slate-400);
+  --text-on-inverse:var(--slate-100);
+  --text-link:var(--brand-tiefblau);
+  --text-link-hover:var(--navy-900);
+
+  /* borders & focus */
+  --border-default:var(--slate-200);
+  --border-subtle:var(--slate-100);
+  --border-strong:var(--slate-300);
+  --border-focus:var(--brand-tiefblau);
+  --focus-ring:var(--brand-tiefblau);
+  --focus-ring-width:2px;
+  --focus-ring-offset:2px;
+
+  /* feedback */
+  --feedback-success:var(--green-600); --feedback-success-text:var(--green-700); --feedback-success-surface:#E7F6EF;
+  --feedback-warning:var(--amber-600); --feedback-warning-text:var(--amber-700); --feedback-warning-surface:#FCF1DD;
+  --feedback-danger:var(--red-600);    --feedback-danger-text:var(--red-700);    --feedback-danger-surface:#FBE7E9;
+  --feedback-info:var(--brand-tiefblau);--feedback-info-text:var(--brand-tiefblau);--feedback-info-surface:#E8F1FB;
+
+  /* data visualization (categorical, ordered, ≥3.84:1 on white) */
+  --dataviz-1:var(--brand-tiefblau); --dataviz-2:var(--orange-600); --dataviz-3:var(--teal-600); --dataviz-4:var(--green-600);
+  --dataviz-5:var(--violet-600); --dataviz-6:var(--magenta-600); --dataviz-7:var(--navy-700); --dataviz-8:var(--amber-600);
+
+  /* ---- typography ---- */
+  --font-sans:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display:Montserrat, var(--font-sans);  /* optional, for large headlines only */
+  --font-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+  --fs-ui-xs:0.75rem; --fs-ui-sm:0.8125rem; --fs-ui-base:0.875rem; --fs-body:1rem;
+  --fs-lg:1.125rem; --fs-xl:1.25rem; --fs-2xl:1.5rem; --fs-3xl:1.875rem; --fs-4xl:2.25rem;
+  --fs-display:3rem; --fs-display-lg:3.75rem;
+  --lh-tight:1.2; --lh-snug:1.35; --lh-normal:1.5; --lh-relaxed:1.6;
+  --ls-tight:-0.02em; --ls-normal:0em; --ls-wide:0.04em;
+
+  /* ---- space / radius / border ---- */
+  --space-0:0; --space-px:1px; --space-1:0.25rem; --space-2:0.5rem; --space-3:0.75rem;
+  --space-4:1rem; --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem;
+  --space-12:3rem; --space-16:4rem; --space-20:5rem; --space-24:6rem;
+  --radius-none:0; --radius-sm:0.125rem; --radius-md:0.25rem; --radius-lg:0.375rem;
+  --radius-xl:0.5rem; --radius-2xl:0.75rem; --radius-full:9999px;
+  --border-hairline:1px; --border-thick:2px;
+
+  /* ---- elevation (subtle, navy-tinted; no soft XL shadows) ---- */
+  --shadow-sm:0 1px 2px 0 rgba(7,16,31,0.08);
+  --shadow-md:0 2px 6px 0 rgba(7,16,31,0.10);
+  --shadow-lg:0 8px 24px -4px rgba(7,16,31,0.16);
+
+  /* ---- z-index ---- */
+  --z-base:0; --z-dropdown:1000; --z-sticky:1100; --z-overlay:1200; --z-modal:1300;
+  --z-popover:1400; --z-toast:1500; --z-tooltip:1600;
+
+  /* ---- breakpoints (reference for JS; CSS uses media queries) ---- */
+  --bp-sm:640px; --bp-md:768px; --bp-lg:1024px; --bp-xl:1280px; --bp-2xl:1536px;
+
+  /* ---- motion ---- */
+  --duration-instant:0ms; --duration-fast:100ms; --duration-base:150ms;
+  --duration-moderate:200ms; --duration-slow:300ms; --duration-deliberate:500ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1);
+  --ease-decelerate:cubic-bezier(0,0,0,1);
+  --ease-accelerate:cubic-bezier(0.3,0,1,1);
+}
+
+/* ==========================================================================
+   Dark theme — set data-theme="dark" on <html> (or prefers-color-scheme).
+   Only Tier 2 semantics are remapped; primitives stay constant.
+   ========================================================================== */
+[data-theme="dark"] {
+  --surface-page:var(--navy-950);
+  --surface-default:var(--navy-900);
+  --surface-raised:var(--navy-800);
+  --surface-sunken:var(--navy-950);
+  --surface-muted:var(--navy-800);
+  --surface-inverse:var(--slate-50);
+  --surface-brand-subtle:#0D2440;
+  --surface-accent-subtle:#2A1A0C;
+
+  --theme-surface-page:var(--navy-950);
+  --theme-surface-default:var(--navy-900);
+  --theme-surface-raised:var(--navy-800);
+  --theme-surface-sunken:var(--navy-950);
+  --theme-surface-muted:var(--navy-800);
+  --theme-surface-brand-subtle:#0D2440;
+  --theme-surface-accent-subtle:#2A1A0C;
+  --theme-text-primary:var(--slate-100);
+  --theme-text-secondary:var(--slate-300);
+  --theme-text-muted:var(--slate-400);
+  --theme-border-default:var(--slate-700);
+  --theme-border-subtle:var(--navy-800);
+  --theme-action-primary:var(--brand-signalblau);
+  --theme-warning-text:#F0B560;
+  --theme-danger-text:#F18A92;
+
+  --text-primary:var(--slate-100);
+  --text-secondary:var(--slate-300);
+  --text-muted:var(--slate-400);
+  --text-disabled:var(--slate-500);
+  --text-on-inverse:var(--slate-800);
+  --text-link:var(--brand-signalblau);
+  --text-link-hover:var(--blue-200);
+
+  --border-default:var(--slate-700);
+  --border-subtle:var(--navy-800);
+  --border-strong:var(--slate-600);
+  --border-focus:var(--brand-signalblau);
+  --focus-ring:var(--brand-signalblau);
+
+  --color-action-primary:var(--brand-signalblau);
+  --color-action-primary-hover:#86C0E0;
+  --color-action-primary-active:var(--blue-300);
+  --color-action-primary-on:var(--brand-navy);
+
+  --color-accent-fill:var(--brand-orange);
+  --color-accent-text:var(--brand-orange);
+  --color-accent-on-navy:var(--brand-orange);
+
+  --feedback-success-text:#5FD6A6;
+  --feedback-warning-text:#F0B560;
+  --feedback-warning-surface:#2A1A0C;
+  --feedback-danger-text:#F18A92;
+  --feedback-info-text:var(--brand-signalblau);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:0ms; --duration-base:0ms; --duration-moderate:0ms;
+    --duration-slow:0ms; --duration-deliberate:0ms;
+  }
+}

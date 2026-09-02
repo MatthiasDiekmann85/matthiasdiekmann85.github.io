@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahrzeugklassifikation aus Silhouettenmerkmalen — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Vier ueberwachte Verfahren im direkten Vergleich, dazu PCA, K-Means und DBSCAN auf derselben Datenbasis ohne Zielvariable.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Machine Learning</p>
+<h1>Fahrzeugklassifikation aus Silhouettenmerkmalen</h1>
+<div class="page-head__meta">
+<span><strong>97,06 %</strong> &middot; Holdout-Accuracy der SVM mit RBF-Kernel</span>
+<span><a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
+<p>Dieses Projekt untersucht, wie gut sich Fahrzeuge allein anhand von 18 geometrischen Silhouettenmerkmalen unterscheiden lassen. Zwei komplementäre Analysen betrachten dieselbe Datenbasis: eine überwachte Klassifikation mit bekannten Klassenlabels und ein unüberwachtes Clustering ohne Nutzung der Labels beim Modelltraining.</p>
+<h2 id="ziel">Ziel</h2>
+<p>Der Supervised-Teil vergleicht logistische Regression, Random Forest sowie lineare und RBF-basierte Support Vector Machines für die Klassen <code>bus</code>, <code>car</code> und <code>van</code>. Der Unsupervised-Teil prüft mit PCA, K-Means und DBSCAN, ob die geometrischen Merkmale auch ohne Zielvariable eine belastbare Clusterstruktur bilden.</p>
+<h2 id="zentrale-ergebnisse">Zentrale Ergebnisse</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Analyse</th>
+<th>Verfahren</th>
+<th>Kennzahl</th>
+<th style="text-align: right;">Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised</td>
+<td>SVM mit RBF-Kernel</td>
+<td>Holdout-Accuracy</td>
+<td style="text-align: right;"><strong>97,06 %</strong></td>
+</tr>
+<tr>
+<td>Supervised</td>
+<td>Random Forest</td>
+<td>Holdout-Accuracy</td>
+<td style="text-align: right;">95,29 %</td>
+</tr>
+<tr>
+<td>Supervised</td>
+<td>Logistische Regression</td>
+<td>Holdout-Accuracy</td>
+<td style="text-align: right;">93,53 %</td>
+</tr>
+<tr>
+<td>Supervised</td>
+<td>SVM mit linearem Kernel</td>
+<td>Holdout-Accuracy</td>
+<td style="text-align: right;">93,53 %</td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>K-Means, <code>k=3</code></td>
+<td>Silhouette-Score</td>
+<td style="text-align: right;"><strong>0,418</strong></td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>PCA</td>
+<td>Komponenten für mindestens 95 % Varianz</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>DBSCAN, <code>eps=1,5</code></td>
+<td>Rauschpunkte</td>
+<td style="text-align: right;">73 von 676</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die SVM mit RBF-Kernel wurde im gespeicherten Lauf als wichtigstes Klassifikationsmodell gewählt, weil sie auf dem gemeinsamen 170-Zeilen-Holdout die höchste Accuracy und eine ausgewogene klassenweise Leistung erreicht. Von 170 Fahrzeugen wurden 165 korrekt klassifiziert; die Klasse <code>bus</code> wurde vollständig erkannt. Der fachliche Preis ist eine geringere Interpretierbarkeit als beim Random Forest.</p>
+<p><img alt="Confusion Matrices der vier überwachten Modelle" src="../assets/projekte/vehicle-silhouette-classification/supervised_confusion_matrices.png" /></p>
+<p>K-Means erreicht bei <code>k=3</code> den höchsten gespeicherten Silhouette-Score. Die Clustergrößen <code>233</code>, <code>435</code> und <code>8</code> zeigen jedoch, dass die unüberwachte Struktur deutlich unausgewogener ist als die bekannten Fahrzeugklassen. DBSCAN bildet bei den geprüften Parametern nur zwei Cluster und markiert rund 10,8 % der Trainingspunkte als Rauschen.</p>
+<p><img alt="Silhouette-Scores der geprüften K-Means-Modelle" src="../assets/projekte/vehicle-silhouette-classification/kmeans_silhouette_scores.png" /></p>
+<p>Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/tree/main/results">results</a>.</p>
+<h2 id="methodik">Methodik</h2>
+<h3 id="gemeinsame-vorbereitung">Gemeinsame Vorbereitung</h3>
+<ol>
+<li>Datenstruktur, Datentypen, fehlende Werte und deskriptive Statistiken prüfen.</li>
+<li>41 fehlende numerische Werte durch den Median der jeweiligen Spalte ersetzen.</li>
+<li>Die 18 Silhouettenmerkmale von der Zielspalte trennen und die Daten mit <code>random_state=42</code> stratifiziert in 80 % Training und 20 % Holdout teilen.</li>
+</ol>
+<h3 id="supervised-learning">Supervised Learning</h3>
+<ol>
+<li>Die Zielklassen per Label Encoder in <code>bus=0</code>, <code>car=1</code> und <code>van=2</code> überführen.</li>
+<li>Nach dem Split einen StandardScaler ausschließlich auf den Trainingsmerkmalen fitten und auf Training und Holdout anwenden.</li>
+<li>Logistische Regression, Random Forest, lineare SVM und RBF-SVM auf demselben Trainingssplit fitten.</li>
+<li>Die Modelle anhand von Accuracy, Confusion Matrix sowie Precision, Recall und F1 je Klasse vergleichen.</li>
+</ol>
+<h3 id="unsupervised-learning">Unsupervised Learning</h3>
+<ol>
+<li>Die Merkmale auf dem Gesamtdatensatz standardisieren und anschließend den stratifizierten Split bilden.</li>
+<li>PCA auf den Trainingsmerkmalen fitten und auf sieben Komponenten für mindestens 95 % erklärte Varianz reduzieren.</li>
+<li>K-Means für <code>k=2</code> bis <code>k=10</code> anhand von Inertia und Silhouette-Score vergleichen.</li>
+<li>K-Means mit <code>k=3</code> und DBSCAN mit mehreren <code>eps</code>-Werten auf den Trainingsdaten untersuchen.</li>
+</ol>
+<h2 id="datenquelle">Datenquelle</h2>
+<p>Grundlage ist der UCI-Datensatz <a href="https://archive.ics.uci.edu/dataset/149/statlog%2Bvehicle%2Bsilhouettes">Statlog (Vehicle Silhouettes)</a>, DOI <code>10.24432/C5HG6N</code>, von Pete Mowforth und Barry Shepherd. UCI veröffentlicht ihn unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Die im Projektlauf verwendete <code>vehicle.csv</code> enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte <code>class</code>. Ihr SHA-256 ist <code>041f174218c1762eb8f368343274b6f9f1fddb5e40d7f540852ecb2efc42e8ac</code>. Der in beiden finalen Notebooks referenzierte Download wurde read-only geprüft und ist byteidentisch mit dieser lokalen Projektdatei.</p>
+<p>Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<h2 id="projektstruktur">Projektstruktur</h2>
+<pre><code class="language-text">.
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
+├── notebooks/
+│   ├── fahrzeugklassifikation_supervised.ipynb
+│   └── fahrzeugklassifikation_unsupervised.ipynb
+├── data/
+│   └── README.md
+├── results/
+│   ├── metrics.json
+│   ├── supervised_model_comparison.csv
+│   ├── confusion_matrices.csv
+│   ├── classification_report_svm_rbf.csv
+│   ├── kmeans_model_selection.csv
+│   └── zwei aggregierte Ergebnisgrafiken
+├── tests/
+│   └── test_repository_contract.py
+└── requirements.txt
+</code></pre>
+<h2 id="installation-und-ausführung">Installation und Ausführung</h2>
+<p>Als kompatible Portfolio-Referenzumgebung ist Python 3.12 mit festgehaltenen Kernbibliotheken vorgesehen. Die exakten Paketversionen des ursprünglichen Colab-Laufs waren nicht im Notebook gespeichert.</p>
+<pre><code class="language-powershell">python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre>
+<p>Für eine lokale Ausführung:</p>
+<ol>
+<li>Die benötigte Datei gemäß <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/blob/main/data/README.md">Datenhinweis</a> als <code>data/vehicle.csv</code> bereitstellen.</li>
+<li>Jupyter oder die Notebook-Unterstützung einer IDE verwenden.</li>
+<li>Das jeweilige Notebook aus dem Ordner <code>notebooks</code> öffnen und nur bei passender Datenbasis vollständig ausführen.</li>
+</ol>
+<p>Die veröffentlichten Ergebnisdateien wurden nicht durch einen neuen Lauf erzeugt, sondern ausschließlich aus den gespeicherten Ausgaben der finalen Notebooks abgeleitet.</p>
+<p>Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:</p>
+<pre><code class="language-powershell">python -m unittest discover -s tests -v
+</code></pre>
+<h2 id="veröffentlichungssanitisierung">Veröffentlichungssanitisierung</h2>
+<p>Die beiden fachlichen Endstände bleiben getrennt erhalten. Für die öffentliche Kopie wurden:</p>
+<ul>
+<li>private Google-Drive- und Colab-Links durch relative beziehungsweise offizielle Quellen ersetzt,</li>
+<li>eingebettete Projekt-/Kursbilder aus Markdown-Zellen entfernt,</li>
+<li>gespeicherte Ausgaben mit zehn Rohdatenzeilen und dem vollständigen Labelvektor geleert,</li>
+<li>personenbezogene Colab-Ausführungsmetadaten und proprietäre Colab-Ausgabeformate entfernt.</li>
+</ul>
+<p>Ausführungszähler, aggregierte Tabellen, Reports und Diagramme blieben erhalten. Außer den zwei notwendigen Datenladezellen sind sämtliche Codequellen identisch mit den finalen Originalen. Die Notebooks wurden nach der Sanitisierung bewusst nicht neu ausgeführt.</p>
+<h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
+<ul>
+<li>Die Modellwahl basiert auf einem einzelnen Holdout-Split. Da derselbe Holdout auch zum Vergleich der vier Modelle dient, ist die berichtete Leistung keine unabhängige finale Schätzung. Eine verschachtelte oder zumindest stratifizierte Cross-Validation wäre belastbarer.</li>
+<li>Median-Imputation und im Unsupervised-Notebook auch die Standardisierung erfolgen vor dem Split auf dem Gesamtdatensatz. Das ist eine leichte Form von Data Leakage und sollte in einer Folgestudie in eine ausschließlich auf Trainingsdaten gefittete Pipeline überführt werden.</li>
+<li>Die ursprünglichen UCI-Klassen <code>opel</code> und <code>saab</code> wurden zu <code>car</code> zusammengeführt. Das vereinfacht die Aufgabe von vier auf drei Zielklassen.</li>
+<li>Der K-Means-Silhouette-Score von <code>0,418</code> beschreibt nur eine moderate Trennung; das sehr kleine dritte Cluster spricht gegen eine direkte fachliche Gleichsetzung von Clustern und Fahrzeugklassen.</li>
+<li>Für exakte Reproduktion ist die dokumentierte 846-Zeilen-Projektvariante erforderlich. Das aktuelle UCI-Archiv liefert dieselben vollständigen Merkmalswerte, aber nicht die 41 im Projektstand vorhandenen Leerwerte.</li>
+<li>Sinnvolle nächste Schritte sind eine leakage-freie Pipeline, wiederholte stratifizierte Cross-Validation, systematische Hyperparametersuche, Kalibrierung der SVM und ein externer Testdatensatz.</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

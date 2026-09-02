@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preisbildung im Fahrzeugmarkt — Portfolio Matthias Diekmann</title>
+<meta name="description" content="11.090 Fahrzeuge der Baujahre 1995 bis 2017: Datenbereinigung, Feature Engineering und drei Korrelationsmasse im Vergleich.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Explorative Datenanalyse</p>
+<h1>Preisbildung im Fahrzeugmarkt</h1>
+<div class="page-head__meta">
+<span><strong>0,83</strong> &middot; Spearman-Korrelation Motorleistung zu Preis</span>
+<span><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
+<p>Dieses Portfolio-Projekt bereinigt, transformiert und analysiert einen Datensatz mit technischen Fahrzeugmerkmalen, Verbrauchsangaben, Popularität und unverbindlichen Preisempfehlungen (MSRP). Im Mittelpunkt stehen eine nachvollziehbare Datenaufbereitung, Feature Engineering und die Frage, wie Leistung, Fahrzeuggröße, Antrieb und Verbrauch mit dem Preis zusammenhängen.</p>
+<h2 id="aufgabenstellung-lösung-und-ergebnispräsentation">Aufgabenstellung, Lösung und Ergebnispräsentation</h2>
+<p>Die drei zentralen Projektartefakte gehören fachlich zusammen:</p>
+<ol>
+<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis_assignment.ipynb">Aufgabenstellung</a> – beschreibt Datensatz, Analysefragen und erwartete Arbeitsschritte.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">Finales Analyse-Notebook</a> – dokumentiert Datenbereinigung, Feature Engineering, Auswertungen und Interpretation.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/presentation/analyse_des_fahrzeugdatensatzes.pdf">Ergebnispräsentation</a> – fasst Problem, Vorgehen, wichtigste Visualisierungen und Handlungsempfehlungen auf neun Seiten zusammen.</li>
+</ol>
+<p>Die Präsentation entstand im Fortbildungsteam von Claudia Tagbo, Matthias Diekmann und Sadiq Qais. Diese sichtbare Team-Attribution bleibt als fachlich korrekte Urheberangabe erhalten.</p>
+<h2 id="zentrale-ergebnisse">Zentrale Ergebnisse</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kennzahl</th>
+<th style="text-align: right;">Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysierte Fahrzeuge ab Baujahr 1995</td>
+<td style="text-align: right;"><strong>11.090</strong></td>
+</tr>
+<tr>
+<td>Zeitraum</td>
+<td style="text-align: right;">1995–2017</td>
+</tr>
+<tr>
+<td>Hersteller</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Median MSRP</td>
+<td style="text-align: right;">31.302,50 USD</td>
+</tr>
+<tr>
+<td>Mittlere Motorleistung</td>
+<td style="text-align: right;">256,53 HP</td>
+</tr>
+<tr>
+<td>Spearman-Korrelation Motorleistung–MSRP</td>
+<td style="text-align: right;"><strong>0,83</strong></td>
+</tr>
+<tr>
+<td>Spearman-Korrelation Stadt–Highway-MPG</td>
+<td style="text-align: right;"><strong>0,95</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die stärkste fachlich relevante Beziehung ist der monotone Zusammenhang zwischen Motorleistung und MSRP: Die Spearman-Korrelation von <code>0,83</code> ist deutlich höher als die lineare Pearson-Korrelation von <code>0,65</code>. Das spricht dafür, dass der Preis mit zunehmender Leistung stark, aber nicht rein linear steigt. Stadt- und Highway-Verbrauch hängen erwartungsgemäß sehr eng zusammen.</p>
+<p><img alt="Spearman-Korrelationsmatrix" src="../assets/projekte/car-msrp-analysis/correlation_spearman.png" /></p>
+<h2 id="fachliches-ziel">Fachliches Ziel</h2>
+<p>Die Analyse überführt einen unbereinigten Fahrzeugdatensatz in einen auswertbaren Stand und beantwortet vier Fragen:</p>
+<ol>
+<li>Welche fehlenden Werte und ungeeigneten Datentypen müssen behandelt werden?</li>
+<li>Welche zusätzlichen Merkmale unterstützen die Interpretation von Verbrauch und Preis?</li>
+<li>Wie unterscheiden sich MSRP und Popularität nach Antrieb, Fahrzeuggröße und Zylinderzahl?</li>
+<li>Welche linearen und rangbasierten Beziehungen bestehen zwischen Leistung, Preis, Popularität und Verbrauch?</li>
+</ol>
+<h2 id="datenquelle">Datenquelle</h2>
+<p>Die lokale Projektdatei ist bytegleich mit <code>data.csv</code> aus dem Kaggle-Datensatz <a href="https://www.kaggle.com/datasets/CooperUnion/cardataset">Car Features and MSRP</a> von CooperUnion/Jeffrey Shih. Kaggle beschreibt die Daten als aus Edmunds- und Twitter-Informationen zusammengestellt, weist die Lizenz aber als <strong>Unknown</strong> aus. Deshalb enthält dieses Repository weder die Rohdaten noch die beiden zeilenweisen bereinigten Exporte.</p>
+<p>Download, SHA-256, Schema und Ablagehinweise stehen in <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/data/README.md">data/README.md</a>.</p>
+<h2 id="methodik-und-pipeline">Methodik und Pipeline</h2>
+<ol>
+<li>Struktur, Datentypen und fehlende Werte prüfen.</li>
+<li>Fehlende Kraftstoff-, Marktsegment-, Leistungs-, Zylinder- und Türwerte fachlich beziehungsweise per Median ergänzen.</li>
+<li>Text- und numerische Datentypen vereinheitlichen.</li>
+<li>Fahrzeuge vor 1995 ausschließen und ausgewählte Kategorien kleinschreiben.</li>
+<li><code>Total MPG</code> als Mittelwert aus Stadt- und Highway-MPG sowie <code>Price per HP</code> als MSRP je HP erzeugen.</li>
+<li>Deskriptive Statistiken und gruppierte Mittelwerte berechnen.</li>
+<li>Histogramm, Balken-, Streu- und Boxplot erstellen.</li>
+<li>Pearson-, Spearman- und Kendall-Korrelationen vergleichen.</li>
+</ol>
+<h2 id="modellwahl">Modellwahl</h2>
+<p>Das Projekt trainiert bewusst <strong>kein Vorhersagemodell</strong>. Ziel ist eine explorative Datenanalyse, nicht Preisprognose oder Kausalinferenz. Gruppenanalysen und drei Korrelationsmaße sind für diese Fragestellung transparenter als ein zusätzliches Modell ohne saubere Holdout-Strategie und fachlich definierte Zielmetrik.</p>
+<h2 id="interpretation-und-trade-offs">Interpretation und Trade-offs</h2>
+<ul>
+<li>Motorleistung und MSRP zeigen einen starken positiven Zusammenhang. Die Differenz zwischen Pearson (<code>0,65</code>) und Spearman (<code>0,83</code>) stützt die im Notebook beschriebene nichtlineare Preissteigerung.</li>
+<li>City MPG und Highway MPG sind über alle drei Verfahren sehr stark positiv korreliert (<code>0,85</code> bis <code>0,95</code>).</li>
+<li>Leistung hängt negativ mit Verbrauchseffizienz zusammen; je nach Maß liegt die Korrelation zwischen Engine HP und City MPG bei <code>-0,38</code> bis <code>-0,63</code>.</li>
+<li>Die Median-Imputation für fehlende Leistungswerte hält alle Zeilen im Datensatz, kann aber Streuung und Korrelationen glätten.</li>
+<li>Die Analyse belässt Duplikate im Datensatz. Dadurch können häufig wiederholte Fahrzeugvarianten gruppierte Ergebnisse stärker gewichten.</li>
+</ul>
+<p>Die vollständigen aggregierten Tabellen stehen unter <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/tree/main/results">results</a>. Die Diagramme wurden unverändert aus den gespeicherten Notebook-Ausgaben extrahiert.</p>
+<p><img alt="Durchschnittlicher MSRP nach Fahrzeuggröße" src="../assets/projekte/car-msrp-analysis/average_msrp_by_vehicle_size.png" /></p>
+<h2 id="projektstruktur">Projektstruktur</h2>
+<pre><code class="language-text">.
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
+├── README.md
+├── requirements.txt
+├── notebooks/
+│   ├── python_data_analysis_assignment.ipynb
+│   └── python_data_analysis.ipynb
+├── presentation/
+│   └── analyse_des_fahrzeugdatensatzes.pdf
+├── data/
+│   └── README.md
+├── results/
+│   ├── metrics.json
+│   ├── descriptive_statistics.csv
+│   ├── grouped_vehicle_summary.csv
+│   ├── correlation_*.csv
+│   └── sieben gespeicherte Diagramme
+└── tests/
+    └── test_repository_contract.py
+</code></pre>
+<h2 id="installation-und-ausführung">Installation und Ausführung</h2>
+<p>Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib <code>3.10.0</code> ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF <code>1.27.2.3</code> ist ausschließlich die festgelegte und für den Audit tatsächlich verwendete Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft. Eine Neuinstallation der vollständigen Kombination wurde für die Veröffentlichung nicht reproduziert.</p>
+<pre><code class="language-powershell">python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
+</code></pre>
+<p>Das finale Analyse-Notebook verwendet <code>google.colab.files.upload()</code> und ist daher für eine erneute Ausführung in Google Colab vorgesehen:</p>
+<ol>
+<li><code>data.csv</code> über die offizielle Kaggle-Seite beziehen.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">notebooks/python_data_analysis.ipynb</a> in Colab öffnen.</li>
+<li>Beim Upload-Dialog <code>data.csv</code> auswählen.</li>
+<li>Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/results/metrics.json">results/metrics.json</a> prüfen.</li>
+</ol>
+<p>Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich. Die Notebooks wurden für diese Veröffentlichung nicht erneut ausgeführt.</p>
+<h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
+<ul>
+<li>Die unbekannte Datensatzlizenz verhindert eine verantwortbare Rohdatenweitergabe.</li>
+<li>Die Quelle stammt aus dem Jahr 2016; Preise und Modellangebot repräsentieren keinen aktuellen Fahrzeugmarkt.</li>
+<li>Gespeicherte Ausgaben des finalen Colab-Artefakts enthalten einen <code>KeyboardInterrupt</code>, zwei Warnungen und keine Ausführungszähler. Eine vollständig reproduzierte, warnungsfreie Ausführung konnte deshalb nicht bestätigt werden.</li>
+<li>Das Analyse-Notebook enthält weiterhin drei Zellen mit zeilenbezogenen Tabellenausgaben und drei Colab-Laufzeitpfade unter <code>/tmp</code>; seine fachlichen Outputs wurden nicht verändert.</li>
+<li>In beiden Notebook-Kopien wurden ausschließlich der private Google-Drive-Freigabelink sowie technische Google-/Colab-Nutzer- und Datei-IDs verallgemeinert. Codezellen und gespeicherte Output-Payloads blieben identisch zu den jeweiligen Quellen.</li>
+<li>In der Präsentation wurden nur versteckte Dokumentmetadaten neutralisiert. Seiteninhalt, Diagramme und sichtbare Team-Attribution sind gegenüber der Quelle unverändert.</li>
+<li>Es wurden keine bekannten Secrets sowie keine absoluten Pfade zum privaten Windows-Arbeitsplatz oder Fortbildungsarchiv gefunden.</li>
+<li>Sinnvolle nächste Schritte sind eine fachlich begründete Duplikatstrategie, robustere Imputation, inflationsbereinigte Preise und ein separat validiertes Regressionsmodell.</li>
+</ul>
+<h2 id="veröffentlichungshinweis">Veröffentlichungshinweis</h2>
+<p>Für die Veröffentlichung wurden Aufgabenstellung, finales Analyse-Notebook und Präsentation als zusammenhängendes Projekt aufgenommen. Die Sanitisierung ist eng begrenzt: Private Google-Drive-Freigaben, Google-/Colab-Identitäts- und Datei-IDs sowie versteckte Canva-Accountmetadaten wurden neutralisiert. Bewertung, separate Kurslink-Dateien, Rohdaten und zeilenweise CSV-Exporte wurden nicht übernommen. Der Repository-Vertrag prüft die unveränderten Code- und Output-Hashes sowie die mit dem festgelegten Renderer erzeugten Bild- und Texthashes aller neun Präsentationsseiten.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
