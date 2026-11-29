@@ -107,8 +107,7 @@
 │   └── test_repository_contract.py
 └── requirements.txt
 </code></pre>
-<p>Das Notebook ist der vollständig ausgeführte finale Projektstand aus Google Colab. Private Kursunterlagen, Arbeitsstände, Bewertungsfeedback, Rohdaten und zeilenweise Vorhersagen sind bewusst nicht Teil dieses öffentlichen Projektordners.</p>
-<p>Für die Portfolio-Fassung wurden ausschließlich ein kursinterner Download-Link und sieben gespeicherte Tabellenausgaben mit einzelnen Tweets beziehungsweise zeilenweisen Vorhersagen entfernt. Analysecode, Ausführungszähler, aggregierte Ergebnisse und Modellentscheidungen entsprechen dem finalen Projektstand.</p>
+<p>Das Notebook ist der vollständig ausgeführte finale Projektstand. Rohdaten und zeilenweise Vorhersagen sind aus Lizenz- und Datenschutzgründen nicht enthalten.</p>
 <h2 id="ausführen">Ausführen</h2>
 <p>Die reproduzierbare Referenzumgebung des finalen Runs war Python 3.12.12 mit den in <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/blob/main/requirements.txt">requirements.txt</a> dokumentierten Kernbibliotheken.</p>
 <pre><code class="language-bash">python -m venv .venv
@@ -124,13 +123,13 @@ pip install -r requirements.txt
 </ol>
 <p>Hinweise zur Datenquelle stehen unter <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/blob/main/data/README.md">data/README.md</a>. Das Notebook benötigt mindestens die Spalten <code>text</code> und <code>target</code>.</p>
 <h2 id="datenquelle">Datenquelle</h2>
-<p>Verwendet wurde der Datensatz der Kaggle-Challenge <a href="https://www.kaggle.com/competitions/nlp-getting-started">Natural Language Processing with Disaster Tweets</a>. Die Daten werden in diesem Repository nicht weiterverteilt.</p>
+<p>Verwendet wurde <code>train.csv</code> aus der Kaggle-Challenge <a href="https://www.kaggle.com/competitions/nlp-getting-started">Natural Language Processing with Disaster Tweets</a>. Der Trainingsstand umfasst 7.613 Tweets mit 4.342 negativen und 3.271 positiven Labels.</p>
+<p>Die Daten unterliegen den Wettbewerbsbedingungen von Kaggle, die keine Weitergabe vorsehen. Deshalb enthält dieses Repository die Rohdaten nicht. Bezugsweg, Schema und der verwendete Projektstand sind in <a href="https://github.com/MatthiasDiekmann85/disaster-tweet-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <h2 id="grenzen">Grenzen</h2>
 <ul>
 <li>Kurze Tweets liefern oft zu wenig Kontext; Begriffe wie <em>fire</em> oder <em>explosion</em> können wörtlich oder metaphorisch gemeint sein.</li>
 <li>Der Recall-Fokus reduziert False Negatives, erzeugt aber mehr Fehlalarme.</li>
 <li>Die Schwellenwahl erfüllt ein vorab definiertes Recall-Ziel, ersetzt jedoch keine fachliche Kostenmatrix oder Kalibrierungsanalyse.</li>
-<li>Das Notebook bildet den finalen Colab-Projektstand ab und ist noch kein produktiver Inferenzdienst.</li>
 </ul>
 </div>
 </main>

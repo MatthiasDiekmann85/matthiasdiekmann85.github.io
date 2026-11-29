@@ -151,7 +151,7 @@
     └── test_repository_contract.py
 </code></pre>
 <h2 id="installation-und-ausführung">Installation und Ausführung</h2>
-<p>Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib <code>3.10.0</code> ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF <code>1.27.2.3</code> ist ausschließlich die festgelegte und für den Audit tatsächlich verwendete Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft. Eine Neuinstallation der vollständigen Kombination wurde für die Veröffentlichung nicht reproduziert.</p>
+<p>Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib <code>3.10.0</code> ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF <code>1.27.2.3</code> ist die Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft.</p>
 <pre><code class="language-powershell">python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -164,20 +164,13 @@ python -B -m unittest discover -s tests -v
 <li>Beim Upload-Dialog <code>data.csv</code> auswählen.</li>
 <li>Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/results/metrics.json">results/metrics.json</a> prüfen.</li>
 </ol>
-<p>Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich. Die Notebooks wurden für diese Veröffentlichung nicht erneut ausgeführt.</p>
+<p>Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
 <li>Die unbekannte Datensatzlizenz verhindert eine verantwortbare Rohdatenweitergabe.</li>
 <li>Die Quelle stammt aus dem Jahr 2016; Preise und Modellangebot repräsentieren keinen aktuellen Fahrzeugmarkt.</li>
-<li>Gespeicherte Ausgaben des finalen Colab-Artefakts enthalten einen <code>KeyboardInterrupt</code>, zwei Warnungen und keine Ausführungszähler. Eine vollständig reproduzierte, warnungsfreie Ausführung konnte deshalb nicht bestätigt werden.</li>
-<li>Das Analyse-Notebook enthält weiterhin drei Zellen mit zeilenbezogenen Tabellenausgaben und drei Colab-Laufzeitpfade unter <code>/tmp</code>; seine fachlichen Outputs wurden nicht verändert.</li>
-<li>In beiden Notebook-Kopien wurden ausschließlich der private Google-Drive-Freigabelink sowie technische Google-/Colab-Nutzer- und Datei-IDs verallgemeinert. Codezellen und gespeicherte Output-Payloads blieben identisch zu den jeweiligen Quellen.</li>
-<li>In der Präsentation wurden nur versteckte Dokumentmetadaten neutralisiert. Seiteninhalt, Diagramme und sichtbare Team-Attribution sind gegenüber der Quelle unverändert.</li>
-<li>Es wurden keine bekannten Secrets sowie keine absoluten Pfade zum privaten Windows-Arbeitsplatz oder Fortbildungsarchiv gefunden.</li>
 <li>Sinnvolle nächste Schritte sind eine fachlich begründete Duplikatstrategie, robustere Imputation, inflationsbereinigte Preise und ein separat validiertes Regressionsmodell.</li>
 </ul>
-<h2 id="veröffentlichungshinweis">Veröffentlichungshinweis</h2>
-<p>Für die Veröffentlichung wurden Aufgabenstellung, finales Analyse-Notebook und Präsentation als zusammenhängendes Projekt aufgenommen. Die Sanitisierung ist eng begrenzt: Private Google-Drive-Freigaben, Google-/Colab-Identitäts- und Datei-IDs sowie versteckte Canva-Accountmetadaten wurden neutralisiert. Bewertung, separate Kurslink-Dateien, Rohdaten und zeilenweise CSV-Exporte wurden nicht übernommen. Der Repository-Vertrag prüft die unveränderten Code- und Output-Hashes sowie die mit dem festgelegten Renderer erzeugten Bild- und Texthashes aller neun Präsentationsseiten.</p>
 </div>
 </main>
 <footer class="site-footer">

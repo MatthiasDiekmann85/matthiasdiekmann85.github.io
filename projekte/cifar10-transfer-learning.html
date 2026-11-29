@@ -43,7 +43,7 @@
 <div class="shell readme">
 <p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
 <p>Dieses Computer-Vision-Projekt klassifiziert 32×32-RGB-Bilder des CIFAR-10-Datensatzes in zehn Objektklassen. Im Mittelpunkt stehen ein nachvollziehbarer Transfer-Learning-Workflow, der direkte Vergleich von eingefrorener Feature-Basis und Fine-Tuning sowie eine klassenbezogene Fehleranalyse.</p>
-<p>Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung. Der Portfolioumfang enthält die vollständige finale Projektarbeit, ihre fachlichen Notebook-Ausgaben sowie ausgewählte Ergebnis- und Analyseplots; Kursnotebooks, Übungen, Bewertungsfeedback und interne Arbeitsunterlagen sind nicht Teil dieses Repositorys.</p>
+<p>Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung.</p>
 <h2 id="ergebnis">Ergebnis</h2>
 <p>Das ausgewählte Modell verwendet eine mit ImageNet-Gewichten vortrainierte ResNet50-Basis und einen regulierten Klassifikationskopf. Das reine Head-Training mit eingefrorener Basis war im gespeicherten Lauf besser als das anschließende Fine-Tuning der letzten 100 ResNet-Layer.</p>
 <div class="table-scroll"><table>
@@ -89,7 +89,7 @@
 <p>Phase 1 bleibt das Hauptmodell, weil sie auf dem unveränderten offiziellen Testset sowohl die höhere Accuracy als auch den niedrigeren Loss erreicht. Das Fine-Tuning verschlechtert die Accuracy um 4,25 Prozentpunkte. Mehr trainierbare Parameter sind hier also kein automatischer Gewinn; bei nur 8.000 effektiven Trainingsbildern nach dem Validation Split überwiegt vermutlich das Risiko einer ungünstigen Anpassung der vortrainierten Merkmale.</p>
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Verwendet wurde <a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10 von Alex Krizhevsky, Vinod Nair und Geoffrey Hinton</a>. Die <a href="https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data">TensorFlow-API</a> liefert 50.000 Trainings- und 10.000 Testbilder samt Labels.</p>
-<p>Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die im finalen Notebook gespeicherten Beispielgrids und die ausgewählten Fehlklassifikationsplots bleiben als fachliche Bestandteile der EDA und Fehleranalyse erhalten; sie bilden nur eine kleine visualisierte Auswahl und keinen Ersatz oder zeilenweisen Export des Datensatzes. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<p>Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <p>Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von einer Weitergabe der CIFAR-10-Rohbilder getrennt.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
@@ -128,17 +128,14 @@
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 </code></pre>
-<p>Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner <code>/content</code>; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys. Das Notebook wurde für die Veröffentlichung nicht neu ausgeführt.</p>
+<p>Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner <code>/content</code>; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
 <li>Der dokumentierte Lauf verwendet nur 10.000 von 50.000 Trainingsbildern und genau einen Seed.</li>
 <li>ResNet50 ist für deutlich größere Bilder vortrainiert; die Übertragung auf 32×32-Bilder verliert feine Merkmale.</li>
 <li>Die Wahl zwischen Phase 1 und Phase 2 erfolgt anhand der Testmetriken. Damit ist das Ergebnis kein strikt einmaliger, postselektiver Testschätzer; künftige Läufe sollten die Phasen auf Validierungsdaten wählen und das Testset erst danach genau einmal auswerten.</li>
-<li>Weder Modellgewichte noch ein produktiver Inferenzdienst sind enthalten.</li>
 <li>Sinnvolle nächste Experimente sind das vollständige Trainingsset, CIFAR-spezifischere Architekturen, systematische Unfreeze-Strategien, wiederholte Läufe und Kalibrierungsanalysen.</li>
 </ul>
-<h2 id="veröffentlichungskopie">Veröffentlichungskopie</h2>
-<p>Die Portfolio-Kopie bewahrt alle 229 Zellquellen, sämtliche 68 Codequellen, deren Ausführungszähler und alle fachlichen Notebook-Ausgaben des finalen Originals. Dazu gehören ausdrücklich Beispielgrids, Pairwise-Klassenvergleiche und visualisierte Fehlklassifikationen. Entfernt wurden ausschließlich persönliche Google-Colab-Laufzeitmetadaten (<code>executionInfo.user</code>); Analyse, Code und Ergebnisse blieben unverändert. Der Codequellen- und der Output-Hash entsprechen dem finalen Originalnotebook.</p>
 </div>
 </main>
 <footer class="site-footer">

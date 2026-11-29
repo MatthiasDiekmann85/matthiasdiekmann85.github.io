@@ -51,7 +51,6 @@
 <li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/docs/Projektzusammenfassung_TravelTide.pdf">Projektzusammenfassung</a></li>
 <li><a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/docs/README_TravelTide_Bonusprogramm.pdf">PDF-README zum Bonusprogramm</a></li>
 </ul>
-<p>Die drei PDFs wurden byteidentisch aus dem finalen Projektordner übernommen. Im Notebook wurde ausschließlich die eingebettete Datenbankkonfiguration sicher ersetzt; Details stehen unter <a href="#veröffentlichungshinweis">Veröffentlichungshinweis</a>.</p>
 <h2 id="zentrale-ergebnisse">Zentrale Ergebnisse</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -238,20 +237,16 @@ jupyter lab notebooks/traveltide_customer_segmentation.ipynb
 <li><code>TT_DB_PASSWORD</code></li>
 <li>optional <code>TT_DB_SSLMODE</code> mit dem Standard <code>require</code></li>
 </ul>
-<p>Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen. Für die Portfolio-Aufbereitung wurde das Notebook nicht neu ausgeführt.</p>
+<p>Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen.</p>
 <p>Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:</p>
 <pre><code class="language-bash">python -m unittest discover -s tests -v
 </code></pre>
-<h2 id="veröffentlichungshinweis">Veröffentlichungshinweis</h2>
-<p>Das öffentliche Notebook bewahrt alle 248 Zellen, die Ausführungszähler der 110 Codezellen und sämtliche fachlichen Ausgaben des bewerteten Finalstands. Dazu gehören Beispielkund:innen der Aufgabenstellung, Tabellen- und Datenbeispiele, Personas, Briefing-Bilder, Scatterplots, Heatmap, Karte, Warn- und Laufzeitausgaben sowie Colab-Downloads.</p>
-<p>Geändert wurde nur Zelle 17: Das eingebettete Datenbank-Credential und interne Verbindungswerte wurden durch Umgebungsvariablen und <code>SQLAlchemy.URL.create</code> ersetzt. Der Ausführungszähler und die unkritische gespeicherte Verbindungsausgabe blieben erhalten. Keine Ausgabe wurde geleert; alle anderen Zellen sind in Quelle, Metadaten und Outputs identisch zum bewerteten Notebook. Die Prüfhashes stehen in <a href="https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/blob/main/results/metrics.json">results/metrics.json</a>.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
 <li>Der gespeicherte Lauf wurde mangels vollständigem Environment-Lock und öffentlichem Datenzugang nicht reproduziert.</li>
 <li>KMeans bevorzugt näherungsweise kompakte Cluster; Stabilität über Seeds, Resampling und alternative Verfahren ist nicht belegt.</li>
 <li><code>k = 5</code> ist fachlich motiviert, nach Silhouette aber schwächer als <code>k = 3</code>.</li>
 <li>Cluster 4 umfasst nur 1,4 % der Kohorte und ist stark durch sehr hohe Flugpreise und Ausgaben geprägt.</li>
-<li>Die finalen Phase‑7‑Exporte sind konsistent; gleichnamige Dateien im Ergebnisordner des Projektarchivs stammen nachweislich aus einem anderen Lauf und wurden nicht verwendet.</li>
 <li>Vor einem Rollout sind Kostenmodell, Segmentstabilität, faire Behandlung demografischer Merkmale und kontrollierte A/B-Tests erforderlich.</li>
 </ul>
 </div>

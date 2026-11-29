@@ -168,15 +168,6 @@ pip install -r requirements.txt
 <p>Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:</p>
 <pre><code class="language-powershell">python -m unittest discover -s tests -v
 </code></pre>
-<h2 id="veröffentlichungssanitisierung">Veröffentlichungssanitisierung</h2>
-<p>Die beiden fachlichen Endstände bleiben getrennt erhalten. Für die öffentliche Kopie wurden:</p>
-<ul>
-<li>private Google-Drive- und Colab-Links durch relative beziehungsweise offizielle Quellen ersetzt,</li>
-<li>eingebettete Projekt-/Kursbilder aus Markdown-Zellen entfernt,</li>
-<li>gespeicherte Ausgaben mit zehn Rohdatenzeilen und dem vollständigen Labelvektor geleert,</li>
-<li>personenbezogene Colab-Ausführungsmetadaten und proprietäre Colab-Ausgabeformate entfernt.</li>
-</ul>
-<p>Ausführungszähler, aggregierte Tabellen, Reports und Diagramme blieben erhalten. Außer den zwei notwendigen Datenladezellen sind sämtliche Codequellen identisch mit den finalen Originalen. Die Notebooks wurden nach der Sanitisierung bewusst nicht neu ausgeführt.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
 <li>Die Modellwahl basiert auf einem einzelnen Holdout-Split. Da derselbe Holdout auch zum Vergleich der vier Modelle dient, ist die berichtete Leistung keine unabhängige finale Schätzung. Eine verschachtelte oder zumindest stratifizierte Cross-Validation wäre belastbarer.</li>
