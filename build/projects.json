@@ -55,7 +55,7 @@
       "title": "Kundensegmentierung für das TravelTide-Bonusprogramm",
       "card_title": "Kundensegmente bei TravelTide",
       "metric_value": "5.998",
-      "metric_label": "aktive Kund:innen in fünf Segmenten",
+      "metric_label": "aktive Kunden in fünf Segmenten",
       "summary": "Welche Reisenden profitieren von einer kostenlosen Hotelnacht, welche von kostenlosem Aufgabegepäck? Fünf Kundensegmente liefern die Grundlage für unterschiedliche Angebote.",
       "chips": ["SQL", "pandas", "PCA", "KMeans", "Segmentierung"]
     },
