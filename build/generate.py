@@ -87,7 +87,6 @@ def header(depth, active):
   </div>
 </header>""".format(up=up, links=" ".join([
         nav(up + "index.html#projekte", "Projekte", "projekte"),
-        nav("#kontakt", "Kontakt", "kontakt"),
     ]))
 
 
@@ -95,7 +94,7 @@ def footer(depth):
     return """<footer class="site-footer" id="kontakt">
   <div class="shell site-footer__inner">
     <p>
-      <a href="https://github.com/{owner}">GitHub-Profil</a>
+      <a href="https://github.com/{owner}">Kontakt über GitHub</a>
     </p>
   </div>
 </footer>
