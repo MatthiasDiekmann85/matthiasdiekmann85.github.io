@@ -70,7 +70,7 @@ def header(depth, active):
         return '<a href="%s"%s>%s</a>' % (href, cur, label)
     return """<header class="site-header">
   <div class="shell site-header__inner">
-    <a class="site-header__home" href="{up}index.html" aria-label="Matthias Diekmann – zur Startseite">Matthias Diekmann</a>
+    <a class="site-header__home" href="{up}index.html" title="Zur Startseite">Matthias Diekmann</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <span class="site-nav__links">{links}</span>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
@@ -88,7 +88,6 @@ def footer(depth):
     up = "../" * depth
     return """<footer class="site-footer">
   <div class="shell site-footer__inner">
-    <p>Matthias Diekmann — Data Science Portfolio</p>
     <p>
       <a href="https://github.com/{owner}">GitHub</a> ·
       <a href="{up}index.html#kontakt">Kontakt</a>
@@ -186,7 +185,7 @@ def wrap_tables(html_text):
 def project_page(p, body_html):
     repo_url = "https://github.com/%s/%s" % (OWNER, p["repo"]) if p.get("repo") else None
     return "\n".join([
-        head("%s — Portfolio Matthias Diekmann" % p["title"], p["summary"], 1),
+        head("%s — %s" % (p["title"], CONFIG_DATA["site_title"]), p["summary"], 1),
         header(1, "projekte"),
         '<main id="inhalt">',
         '<div class="shell page-head">',
@@ -232,14 +231,14 @@ def card(p):
 def index_page(projects):
     return "\n".join([
         head(CONFIG_DATA["site_title"],
-             "Data-Science-Projekte von Matthias Diekmann zu Prognosen, Visualisierung, "
+             "Data-Science-Projekte zu Prognosen, Visualisierung, "
              "Machine Learning, Sprachverarbeitung und Bildklassifikation.",
              0),
         header(0, ""),
         '<main id="inhalt">',
         '<section class="hero">',
         '<div class="shell">',
-        "<h1>Matthias Diekmann · Data-Science-Portfolio</h1>",
+        "<h1>%s</h1>" % html.escape(CONFIG_DATA["site_title"]),
         '<p class="hero__lead">In meinen Projekten untersuche ich '
         'unter anderem, wie sich Absatz vorhersagen lässt, wo Rabatte Verluste verursachen '
         'und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>',
@@ -262,7 +261,7 @@ def index_page(projects):
         "<h2>Kontakt</h2>",
         "</div>",
         '<p style="margin-top:var(--space-6)"><a class="button button--primary" '
-        'href="https://github.com/%s">GitHub-Profil von Matthias Diekmann</a></p>' % OWNER,
+        'href="https://github.com/%s">GitHub-Profil</a></p>' % OWNER,
         "</section>",
         "</main>",
         footer(0),

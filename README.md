@@ -1,4 +1,4 @@
-# Data-Science-Portfolio
+# Data Analyst Portfolio
 
 Die Portfolio-Site von Matthias Diekmann stellt acht Data-Science-Projekte vor.
 Die fertig erzeugte [Startseite](index.html) lässt sich lokal im Browser öffnen.
