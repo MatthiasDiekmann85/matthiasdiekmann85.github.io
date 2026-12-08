@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/tokens/tokens.css?v=e21a49b1e9af">
-<link rel="stylesheet" href="assets/site.css?v=decb3ba61520">
+<link rel="stylesheet" href="assets/site.css?v=e12d37da006d">
 <script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -20,7 +20,7 @@
   <div class="shell site-header__inner">
     <a class="site-header__home" href="index.html" title="Zur Startseite">Matthias Diekmann</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
-      <span class="site-nav__links"><a href="index.html#projekte">Projekte</a> <a href="index.html#kontakt">Kontakt</a></span>
+      <span class="site-nav__links"><a href="index.html#projekte">Projekte</a> <a href="#kontakt">Kontakt</a></span>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dunkelmodus" aria-pressed="false">
         <span data-theme-label>Design: Hell</span>
       </button>
@@ -32,7 +32,7 @@
 <div class="shell">
 <h1>Data Analyst Portfolio</h1>
 <p class="hero__lead">In meinen Projekten untersuche ich unter anderem, wie sich Absatz vorhersagen lässt, wo Rabatte Verluste verursachen und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>
-<p class="hero__actions"><a class="button button--primary" href="#projekte">Projekte ansehen</a><a class="button button--ghost" href="https://github.com/MatthiasDiekmann85">GitHub-Profil</a></p>
+<p class="hero__actions"><a class="button button--primary" href="#projekte">Projekte ansehen</a></p>
 </div>
 </section>
 <section class="section shell" id="projekte">
@@ -154,20 +154,11 @@
 </li>
 </ul>
 </section>
-<section class="section section--contact" id="kontakt">
-<div class="shell">
-<div class="section__head">
-<h2>Kontakt</h2>
-</div>
-<p style="margin-top:var(--space-6)"><a class="button button--primary" href="https://github.com/MatthiasDiekmann85">GitHub-Profil</a></p>
-</div>
-</section>
 </main>
-<footer class="site-footer">
+<footer class="site-footer" id="kontakt">
   <div class="shell site-footer__inner">
     <p>
-      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
-      <a href="index.html#kontakt">Kontakt</a>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub-Profil</a>
     </p>
   </div>
 </footer>

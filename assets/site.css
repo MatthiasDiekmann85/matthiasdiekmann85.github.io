@@ -12,7 +12,7 @@
   --app-line-soft: var(--border-subtle);
   --app-header-bg: var(--surface-default);
 
-  --app-hero-bg: var(--surface-raised);
+  --app-hero-bg: var(--surface-brand-subtle);
   --app-hero-title: var(--text-primary);
   --app-hero-text: var(--text-secondary);
 }
@@ -123,18 +123,9 @@ a:hover { color: var(--text-link-hover); }
   border-color: var(--color-action-primary);
 }
 .button--primary:hover { background: var(--color-action-primary-hover); color: var(--color-action-primary-on); }
-.button--ghost {
-  background: transparent; color: var(--app-hero-text);
-  border-color: var(--border-strong);
-}
-.button--ghost:hover { background: var(--surface-raised); color: var(--text-primary); }
 
 /* ---- Abschnitte ---- */
 .section { padding-block: var(--space-16); }
-.section--contact {
-  background: var(--surface-raised);
-  border-top: var(--border-hairline) solid var(--app-line);
-}
 .section__head { margin-bottom: var(--space-8); }
 .section__head h2 { font-size: var(--fs-2xl); margin-bottom: var(--space-2); }
 .section__head p { color: var(--text-secondary); max-width: 62ch; }

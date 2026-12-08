@@ -33,11 +33,11 @@ Die eigenen Anwendungstokens stehen gebuendelt am Kopf von `assets/site.css`:
 | `--app-line` | `--border-default` | Trennlinien |
 | `--app-line-soft` | `--border-subtle` | feine Trennlinien |
 | `--app-header-bg` | `--surface-default` | Kopfzeile |
-| `--app-hero-bg` | `--surface-raised` | Einstiegsfläche im gewählten Modus |
+| `--app-hero-bg` | `--surface-brand-subtle` | Dezent blau getönte Einstiegsfläche im gewählten Modus |
 | `--app-hero-title` | `--text-primary` | Einstiegsüberschrift |
 | `--app-hero-text` | `--text-secondary` | Einleitungstext |
 
-Der Themenumschalter verwendet dieselbe Flächenrolle und die primäre Textfarbe.
+Der Themenumschalter verwendet `--surface-raised` und die primäre Textfarbe.
 Beim Überfahren mit dem Mauszeiger wechselt die Fläche zu `--surface-brand-subtle`.
 
 ## Barrierefreiheit

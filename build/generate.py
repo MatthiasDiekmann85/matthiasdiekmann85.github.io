@@ -87,23 +87,21 @@ def header(depth, active):
   </div>
 </header>""".format(up=up, links=" ".join([
         nav(up + "index.html#projekte", "Projekte", "projekte"),
-        nav(up + "index.html#kontakt", "Kontakt", "kontakt"),
+        nav("#kontakt", "Kontakt", "kontakt"),
     ]))
 
 
 def footer(depth):
-    up = "../" * depth
-    return """<footer class="site-footer">
+    return """<footer class="site-footer" id="kontakt">
   <div class="shell site-footer__inner">
     <p>
-      <a href="https://github.com/{owner}">GitHub</a> ·
-      <a href="{up}index.html#kontakt">Kontakt</a>
+      <a href="https://github.com/{owner}">GitHub-Profil</a>
     </p>
   </div>
 </footer>
 <script src="{up}{script}"></script>
 </body>
-</html>""".format(up=up, owner=OWNER, script=asset_url("assets/site.js"))
+</html>""".format(up="../" * depth, owner=OWNER, script=asset_url("assets/site.js"))
 
 
 IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')
@@ -251,8 +249,7 @@ def index_page(projects):
         'und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>',
         '<p class="hero__actions">'
         '<a class="button button--primary" href="#projekte">Projekte ansehen</a>'
-        '<a class="button button--ghost" href="https://github.com/%s">GitHub-Profil</a>'
-        "</p>" % OWNER,
+        "</p>",
         "</div>",
         "</section>",
         '<section class="section shell" id="projekte">',
@@ -262,15 +259,6 @@ def index_page(projects):
         '<ul class="project-grid">',
         "\n".join(card(p) for p in projects),
         "</ul>",
-        "</section>",
-        '<section class="section section--contact" id="kontakt">',
-        '<div class="shell">',
-        '<div class="section__head">',
-        "<h2>Kontakt</h2>",
-        "</div>",
-        '<p style="margin-top:var(--space-6)"><a class="button button--primary" '
-        'href="https://github.com/%s">GitHub-Profil</a></p>' % OWNER,
-        "</div>",
         "</section>",
         "</main>",
         footer(0),
