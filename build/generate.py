@@ -230,7 +230,7 @@ def card(p):
 {repo_link}
   </p>
 </li>""".format(kicker=html.escape(p["kicker"]), slug=p["slug"],
-                title=html.escape(p["title"]), value=html.escape(p["metric_value"]),
+                title=html.escape(p.get("card_title", p["title"])), value=html.escape(p["metric_value"]),
                 label=html.escape(p["metric_label"]), summary=html.escape(p["summary"]),
                 chips=chips, repo_link=repo_link)
 
