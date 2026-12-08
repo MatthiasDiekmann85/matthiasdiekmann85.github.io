@@ -13,9 +13,7 @@
   function render(button, label) {
     var dark = current() === "dark";
     button.setAttribute("aria-pressed", dark ? "true" : "false");
-    button.setAttribute("aria-label", dark ? "Zur hellen Darstellung wechseln"
-                                           : "Zur dunklen Darstellung wechseln");
-    label.textContent = dark ? "Hell" : "Dunkel";
+    label.textContent = dark ? "Design: Dunkel" : "Design: Hell";
   }
 
   function init() {

@@ -8,6 +8,7 @@ Kennzahlen und formuliert keine Inhalte neu.
 Aufruf aus dem Projektwurzelverzeichnis:  python build/generate.py
 """
 
+import hashlib
 import html
 import io
 import json
@@ -30,6 +31,12 @@ def read_config():
         return json.load(fh)
 
 
+def asset_url(path):
+    with open(os.path.join(ROOT, path), "rb") as asset:
+        version = hashlib.sha256(asset.read()).hexdigest()[:12]
+    return "%s?v=%s" % (path, version)
+
+
 def head(title, description, depth, theme_script=True):
     """Gemeinsamer Dokumentkopf. depth = Anzahl der Ebenen unter der Wurzel."""
     up = "../" * depth
@@ -47,8 +54,8 @@ def head(title, description, depth, theme_script=True):
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">',
-        '<link rel="stylesheet" href="%sassets/tokens/tokens.css">' % up,
-        '<link rel="stylesheet" href="%sassets/site.css">' % up,
+        '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/tokens/tokens.css")),
+        '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/site.css")),
     ]
     if theme_script:
         # Vor dem ersten Rendern, damit kein Themenwechsel sichtbar aufblitzt.
@@ -73,8 +80,8 @@ def header(depth, active):
     <a class="site-header__home" href="{up}index.html" title="Zur Startseite">Matthias Diekmann</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <span class="site-nav__links">{links}</span>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-        <span data-theme-label>Dunkel</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dunkelmodus" aria-pressed="false">
+        <span data-theme-label>Design: Hell</span>
       </button>
     </nav>
   </div>
@@ -94,9 +101,9 @@ def footer(depth):
     </p>
   </div>
 </footer>
-<script src="{up}assets/site.js"></script>
+<script src="{up}{script}"></script>
 </body>
-</html>""".format(up=up, owner=OWNER)
+</html>""".format(up=up, owner=OWNER, script=asset_url("assets/site.js"))
 
 
 IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')
