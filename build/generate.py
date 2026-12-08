@@ -235,10 +235,6 @@ def card(p):
 
 
 def index_page(projects, comparison=False):
-    figures = []
-    if comparison:
-        with io.open(os.path.join(BUILD, "traveltide-abbildung.html"), encoding="utf-8") as figure:
-            figures.append(figure.read().strip())
     return "\n".join([
         head(CONFIG_DATA["site_title"],
              "Data-Science-Projekte zu Prognosen, Visualisierung, "
@@ -255,7 +251,6 @@ def index_page(projects, comparison=False):
         '<p class="hero__actions">'
         '<a class="button button--primary" href="#projekte">Projekte ansehen</a>'
         "</p>",
-        *figures,
         "</div>",
         "</section>",
         '<section class="section shell" id="projekte">',
