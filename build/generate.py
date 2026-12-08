@@ -31,9 +31,11 @@ def read_config():
         return json.load(fh)
 
 
-def asset_url(path):
+def text_asset_url(path):
+    """Versioniert CSS und JavaScript mit den im Repository verwendeten LF-Zeilenenden."""
     with open(os.path.join(ROOT, path), "rb") as asset:
-        version = hashlib.sha256(asset.read()).hexdigest()[:12]
+        content = asset.read().replace(b"\r\n", b"\n")
+    version = hashlib.sha256(content).hexdigest()[:12]
     return "%s?v=%s" % (path, version)
 
 
@@ -54,8 +56,8 @@ def head(title, description, depth, theme_script=True):
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">',
-        '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/tokens/tokens.css")),
-        '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/site.css")),
+        '<link rel="stylesheet" href="%s%s">' % (up, text_asset_url("assets/tokens/tokens.css")),
+        '<link rel="stylesheet" href="%s%s">' % (up, text_asset_url("assets/site.css")),
     ]
     if theme_script:
         # Vor dem ersten Rendern, damit kein Themenwechsel sichtbar aufblitzt.
@@ -100,7 +102,7 @@ def footer(depth):
 </footer>
 <script src="{up}{script}"></script>
 </body>
-</html>""".format(up="../" * depth, owner=OWNER, script=asset_url("assets/site.js"))
+</html>""".format(up="../" * depth, owner=OWNER, script=text_asset_url("assets/site.js"))
 
 
 IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')

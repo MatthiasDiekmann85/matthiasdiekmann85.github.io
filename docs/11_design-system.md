@@ -12,10 +12,15 @@ Repository sind gepinnte Kopien und niemals die Quelle.
 
 Das Bewerbungsportfolio verwendet den Namen Matthias Diekmann als Link zur Startseite.
 
-**Pin der Tokendatei:** SHA-256
+**SHA-256 der übernommenen Tokendatei mit CRLF-Zeilenenden:**
 `e21a49b1e9af9393f2ea9af1d4177b8ca66c9d0654eb0ad21b33c36cce02c1f2`
 Uebernommen am 2026-09-03. Die Datei wird nicht bearbeitet. Aenderungen am
 Designsystem entstehen im Brand-Kit und werden von dort erneut uebernommen.
+
+Mit den im Repository gespeicherten LF-Zeilenenden lautet der SHA-256
+`cb3b560cb876b4389d17cf006a76556c538418780c878ea38584d758955faeaf`.
+Für die Versionskennung in CSS- und JavaScript-URLs vereinheitlicht der
+Generator CRLF zu LF und verwendet die ersten zwölf Stellen des SHA-256.
 
 ## Tokenverwendung
 
