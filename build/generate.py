@@ -37,7 +37,7 @@ def asset_url(path):
     return "%s?v=%s" % (path, version)
 
 
-def head(title, description, depth, theme_script=True):
+def head(title, description, depth, theme_script=True, extra_style=None):
     """Gemeinsamer Dokumentkopf. depth = Anzahl der Ebenen unter der Wurzel."""
     up = "../" * depth
     parts = [
@@ -57,6 +57,8 @@ def head(title, description, depth, theme_script=True):
         '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/tokens/tokens.css")),
         '<link rel="stylesheet" href="%s%s">' % (up, asset_url("assets/site.css")),
     ]
+    if extra_style:
+        parts.append('<link rel="stylesheet" href="%s%s">' % (up, asset_url(extra_style)))
     if theme_script:
         # Vor dem ersten Rendern, damit kein Themenwechsel sichtbar aufblitzt.
         parts.append(
@@ -70,14 +72,14 @@ def head(title, description, depth, theme_script=True):
     return "\n".join(parts)
 
 
-def header(depth, active):
+def header(depth, active, home="index.html"):
     up = "../" * depth
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return '<a href="%s"%s>%s</a>' % (href, cur, label)
     return """<header class="site-header">
   <div class="shell site-header__inner">
-    <a class="site-header__home" href="{up}index.html" title="Zur Startseite">Matthias Diekmann</a>
+    <a class="site-header__home" href="{up}{home}" title="Zur Startseite">Matthias Diekmann</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <span class="site-nav__links">{links}</span>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dunkelmodus" aria-pressed="false">
@@ -85,8 +87,8 @@ def header(depth, active):
       </button>
     </nav>
   </div>
-</header>""".format(up=up, links=" ".join([
-        nav(up + "index.html#projekte", "Projekte", "projekte"),
+</header>""".format(up=up, home=home, links=" ".join([
+        nav(up + home + "#projekte", "Projekte", "projekte"),
     ]))
 
 
@@ -232,13 +234,17 @@ def card(p):
                 chips=chips, repo_link=repo_link)
 
 
-def index_page(projects):
+def index_page(projects, comparison=False):
+    figures = []
+    if comparison:
+        with io.open(os.path.join(BUILD, "traveltide-abbildung.html"), encoding="utf-8") as figure:
+            figures.append(figure.read().strip())
     return "\n".join([
         head(CONFIG_DATA["site_title"],
              "Data-Science-Projekte zu Prognosen, Visualisierung, "
              "Machine Learning, Sprachverarbeitung und Bildklassifikation.",
-             0),
-        header(0, ""),
+             0, extra_style="assets/portfolio-vergleich.css" if comparison else None),
+        header(0, "", home="corporate-design.html" if comparison else "index.html"),
         '<main id="inhalt">',
         '<section class="hero">',
         '<div class="shell">',
@@ -249,6 +255,7 @@ def index_page(projects):
         '<p class="hero__actions">'
         '<a class="button button--primary" href="#projekte">Projekte ansehen</a>'
         "</p>",
+        *figures,
         "</div>",
         "</section>",
         '<section class="section shell" id="projekte">',
@@ -298,9 +305,11 @@ def main():
         print("   Seite: projekte/%s.html  Bilder: %d  umgeschriebene Verweise: %d"
               % (p["slug"], len(images), links))
 
-    io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8",
-            newline="\n").write(index_page([p for p in projects if p["slug"] not in missing]))
-    print("== index.html geschrieben")
+    available = [p for p in projects if p["slug"] not in missing]
+    for filename, comparison in [("index.html", False), ("corporate-design.html", True)]:
+        with io.open(os.path.join(ROOT, filename), "w", encoding="utf-8", newline="\n") as page:
+            page.write(index_page(available, comparison))
+        print("== %s geschrieben" % filename)
 
     if missing:
         print("\nAbbruch mit Fehler: %d Projekt(e) ohne README." % len(missing))

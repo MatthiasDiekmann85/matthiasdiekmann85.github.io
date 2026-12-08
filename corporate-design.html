@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analyst Portfolio</title>
+<meta name="description" content="Data-Science-Projekte zu Prognosen, Visualisierung, Machine Learning, Sprachverarbeitung und Bildklassifikation.">
+<link rel="icon" href="data:,">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/tokens/tokens.css?v=e21a49b1e9af">
+<link rel="stylesheet" href="assets/site.css?v=e12d37da006d">
+<link rel="stylesheet" href="assets/portfolio-vergleich.css?v=0ae277a8dea8">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__home" href="corporate-design.html" title="Zur Startseite">Matthias Diekmann</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="corporate-design.html#projekte">Projekte</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dunkelmodus" aria-pressed="false">
+        <span data-theme-label>Design: Hell</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="hero">
+<div class="shell">
+<h1>Data Analyst Portfolio</h1>
+<p class="hero__lead">In meinen Projekten untersuche ich unter anderem, wie sich Absatz vorhersagen lässt, wo Rabatte Verluste verursachen und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>
+<p class="hero__actions"><a class="button button--primary" href="#projekte">Projekte ansehen</a></p>
+<figure class="case-figure" aria-labelledby="traveltide-title">
+  <figcaption>
+    <span class="case-figure__project">TravelTide · Kundenanalyse</span>
+    <h2 id="traveltide-title">Wie groß sind die fünf Kundensegmente?</h2>
+    <p>Anteil an 5.998 aktiven Kunden, nach vorgeschlagenem Reisevorteil.</p>
+  </figcaption>
+  <ul class="case-bars">
+    <li><span>Gebührenfrei stornieren</span><strong>42,7 %</strong><meter aria-hidden="true" min="0" max="50" value="42.7"></meter></li>
+    <li><span>Gratis-Hotelnacht bei Flugbuchung</span><strong>28,6 %</strong><meter aria-hidden="true" min="0" max="50" value="28.6"></meter></li>
+    <li><span>Kostenloses Aufgabegepäck</span><strong>19,7 %</strong><meter aria-hidden="true" min="0" max="50" value="19.7"></meter></li>
+    <li><span>Exklusive Rabatte</span><strong>7,5 %</strong><meter aria-hidden="true" min="0" max="50" value="7.5"></meter></li>
+    <li><span>Kostenlose Hotelmahlzeit</span><strong>1,4 %</strong><meter aria-hidden="true" min="0" max="50" value="1.4"></meter></li>
+  </ul>
+  <div class="case-scale" aria-hidden="true"><span>0 %</span><span>50 %</span></div>
+  <a href="projekte/traveltide-customer-segmentation.html">Zur TravelTide-Analyse</a>
+</figure>
+</div>
+</section>
+<section class="section shell" id="projekte">
+<div class="section__head">
+<h2>Projekte</h2>
+</div>
+<ul class="project-grid">
+<li class="project-card">
+  <p class="project-card__kicker">Machine Learning</p>
+  <h3 class="project-card__title"><a href="projekte/vehicle-silhouette-classification.html">Fahrzeugklassifikation aus Silhouettenmerkmalen</a></h3>
+  <p class="metric">
+    <span class="metric__value">97,06 %</span>
+    <span class="metric__label">Holdout-Accuracy der SVM mit RBF-Kernel</span>
+  </p>
+  <p class="project-card__desc">Wie gut lassen sich Busse, Pkw und Transporter an ihrer Silhouette erkennen? Ich vergleiche vier Klassifikationsverfahren und prüfe, welche Gruppen sich ohne bekannte Fahrzeugklasse ergeben.</p>
+  <ul class="chips"><li class="chip">scikit-learn</li><li class="chip">SVM</li><li class="chip">Random Forest</li><li class="chip">PCA</li><li class="chip">K-Means</li><li class="chip">DBSCAN</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/vehicle-silhouette-classification.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Natural Language Processing</p>
+  <h3 class="project-card__title"><a href="projekte/disaster-tweet-classification.html">Katastrophenmeldungen in Tweets erkennen</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,82</span>
+    <span class="metric__label">Recall der positiven Klasse bei Zielvorgabe 0,80</span>
+  </p>
+  <p class="project-card__desc">Das Modell erkennt rund 82 von 100 tatsächlichen Katastrophenmeldungen im Test. Die Wahl der Entscheidungsschwelle zeigt, wie sich übersehene Meldungen und Fehlalarme gegeneinander abwägen lassen.</p>
+  <ul class="chips"><li class="chip">scikit-learn</li><li class="chip">NLTK</li><li class="chip">Bag of Words</li><li class="chip">TF-IDF</li><li class="chip">Logistische Regression</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/disaster-tweet-classification.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-disaster-tweet-classification">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Explorative Datenanalyse</p>
+  <h3 class="project-card__title"><a href="projekte/car-msrp-analysis.html">Preisbildung im Fahrzeugmarkt</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,83</span>
+    <span class="metric__label">Spearman-Korrelation Motorleistung zu Preis</span>
+  </p>
+  <p class="project-card__desc">Für 11.090 Fahrzeuge der Baujahre 1995 bis 2017 untersuche ich, wie Motorleistung, Fahrzeuggröße und Antrieb mit der Preisempfehlung zusammenhängen.</p>
+  <ul class="chips"><li class="chip">pandas</li><li class="chip">NumPy</li><li class="chip">seaborn</li><li class="chip">Matplotlib</li><li class="chip">EDA</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/car-msrp-analysis.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Computer Vision</p>
+  <h3 class="project-card__title"><a href="projekte/cifar10-transfer-learning.html">Transfer Learning auf CIFAR‑10</a></h3>
+  <p class="metric">
+    <span class="metric__value">0,6118</span>
+    <span class="metric__label">Test-Accuracy mit eingefrorener Modellbasis</span>
+  </p>
+  <p class="project-card__desc">ResNet50 mit ImageNet-Gewichten. Das Fine-Tuning der letzten 100 Layer verschlechtert das Ergebnis um 4,25 Prozentpunkte; die Fehleranalyse zeigt, woran es liegt.</p>
+  <ul class="chips"><li class="chip">TensorFlow</li><li class="chip">Keras</li><li class="chip">ResNet50</li><li class="chip">Transfer Learning</li><li class="chip">Augmentierung</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/cifar10-transfer-learning.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Kundenanalyse</p>
+  <h3 class="project-card__title"><a href="projekte/traveltide-customer-segmentation.html">Kundensegmente bei TravelTide</a></h3>
+  <p class="metric">
+    <span class="metric__value">5.998</span>
+    <span class="metric__label">aktive Kunden in fünf Segmenten</span>
+  </p>
+  <p class="project-card__desc">Welche Reisenden profitieren von einer kostenlosen Hotelnacht, welche von kostenlosem Aufgabegepäck? Fünf Kundensegmente liefern die Grundlage für unterschiedliche Angebote.</p>
+  <ul class="chips"><li class="chip">SQL</li><li class="chip">pandas</li><li class="chip">PCA</li><li class="chip">KMeans</li><li class="chip">Segmentierung</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/traveltide-customer-segmentation.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Zeitreihenprognose</p>
+  <h3 class="project-card__title"><a href="projekte/retail-demand-forecast.html">Tagesabsatz einer Filiale in Guayas vorhersagen</a></h3>
+  <p class="metric">
+    <span class="metric__value">5,53</span>
+    <span class="metric__label">Einheiten mittlere absolute Abweichung für den gezeigten Artikel</span>
+  </p>
+  <p class="project-card__desc">Eine Streamlit-Anwendung stellt den erwarteten und tatsächlichen Absatz für 90 Tage gegenüber.</p>
+  <ul class="chips"><li class="chip">XGBoost</li><li class="chip">MLflow</li><li class="chip">Streamlit</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/retail-demand-forecast.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-retail-demand-forecast">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Interaktive Datenvisualisierung</p>
+  <h3 class="project-card__title"><a href="projekte/fifa-tableau.html">Spielerprofile in FIFA 23 vergleichen</a></h3>
+  <p class="metric">
+    <span class="metric__value">161</span>
+    <span class="metric__label">vertretene Nationen laut Projekt-Story</span>
+  </p>
+  <p class="project-card__desc">Eine Tableau-Story macht Potenzial, Sprintgeschwindigkeit und Marktwert für das Scouting vergleichbar.</p>
+  <ul class="chips"><li class="chip">Tableau</li><li class="chip">Boxplot</li><li class="chip">Interaktive Karte</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/fifa-tableau.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-fifa23-player-scouting">Repository</a>
+  </p>
+</li>
+<li class="project-card">
+  <p class="project-card__kicker">Geschäftsanalyse · Gruppenprojekt</p>
+  <h3 class="project-card__title"><a href="projekte/unicorn-sales-analysis.html">Warum der Unicorn Store im Dezember Verlust machte</a></h3>
+  <p class="metric">
+    <span class="metric__value">−7.339</span>
+    <span class="metric__label">Gewinn im Dezember 2018 in Geldeinheiten</span>
+  </p>
+  <p class="project-card__desc">Die Gruppe verfolgte den Monatsverlust bis zu stark rabattierten Bestellpositionen und leitete daraus einen Vorschlag für die Rabattfreigabe ab.</p>
+  <ul class="chips"><li class="chip">SQL</li><li class="chip">Tabellenkalkulation</li><li class="chip">Tableau</li></ul>
+  <p class="project-card__links">
+    <a href="projekte/unicorn-sales-analysis.html">Projektseite</a>
+    <a href="https://github.com/MatthiasDiekmann85/ds-unicorn-profit-analysis">Repository</a>
+  </p>
+</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer" id="kontakt">
+  <div class="shell site-footer__inner">
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">Kontakt über GitHub</a>
+    </p>
+  </div>
+</footer>
+<script src="assets/site.js?v=b1254c31bd6f"></script>
+</body>
+</html>
