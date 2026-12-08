@@ -33,23 +33,12 @@ Die eigenen Anwendungstokens stehen gebuendelt am Kopf von `assets/site.css`:
 | `--app-line` | `--border-default` | Trennlinien |
 | `--app-line-soft` | `--border-subtle` | feine Trennlinien |
 | `--app-header-bg` | `--surface-default` | Kopfzeile |
-| `--app-hero-bg` | `--surface-inverse` / dunkel `--surface-raised` | Einstiegsflaeche |
-| `--app-hero-title` | `--text-on-inverse` / dunkel `--text-primary` | Einstiegsueberschrift |
-| `--app-hero-text` | `--text-on-inverse` / dunkel `--text-secondary` | Einstiegsfliesstext |
+| `--app-hero-bg` | `--surface-raised` | Einstiegsfläche im gewählten Modus |
+| `--app-hero-title` | `--text-primary` | Einstiegsüberschrift |
+| `--app-hero-text` | `--text-secondary` | Einleitungstext |
 
-## Dokumentierte Abweichung
-
-**Einstiegsflaeche im dunklen Modus.** Die Rolle `--surface-inverse` kehrt sich
-im dunklen Modus um und wuerde den Einstieg dort zu einer hellen Flaeche machen.
-Fuer eine Marke, in der Navy die Flaeche traegt, waere das ein Bruch. Die Site
-bindet den Einstieg deshalb an eigene Anwendungstokens, die im hellen Modus
-`--surface-inverse` und im dunklen Modus `--surface-raised` waehlen. Beide Werte
-stammen aus Ebene 2, es entsteht kein neuer Farbwert, und Flaeche und Textfarbe
-werden immer gemeinsam gewechselt, sodass der Kontrast in beiden Modi erhalten
-bleibt.
-
-Umfang: nur `.hero`. Grund: Markencharakter im dunklen Modus.
-Naechste Pruefung: bei der naechsten Uebernahme einer neuen Kit-Version.
+Der Themenumschalter verwendet dieselbe Flächenrolle und die primäre Textfarbe.
+Beim Überfahren mit dem Mauszeiger wechselt die Fläche zu `--surface-brand-subtle`.
 
 ## Barrierefreiheit
 
