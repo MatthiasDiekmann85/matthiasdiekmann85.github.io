@@ -4,58 +4,94 @@
   "projects": [
     {
       "slug": "vehicle-silhouette-classification",
-      "repo": "vehicle-silhouette-classification",
+      "repo": "ds-vehicle-silhouette-classification",
       "source": "../DS_MachineLearning_Projekt",
       "kicker": "Machine Learning",
       "title": "Fahrzeugklassifikation aus Silhouettenmerkmalen",
       "metric_value": "97,06 %",
       "metric_label": "Holdout-Accuracy der SVM mit RBF-Kernel",
-      "summary": "Vier ueberwachte Verfahren im direkten Vergleich, dazu PCA, K-Means und DBSCAN auf derselben Datenbasis ohne Zielvariable.",
+      "summary": "Wie gut lassen sich Busse, Pkw und Transporter an ihrer Silhouette erkennen? Ich vergleiche vier Klassifikationsverfahren und prüfe, welche Gruppen sich ohne bekannte Fahrzeugklasse ergeben.",
       "chips": ["scikit-learn", "SVM", "Random Forest", "PCA", "K-Means", "DBSCAN"]
     },
     {
       "slug": "disaster-tweet-classification",
-      "repo": "disaster-tweet-classification",
+      "repo": "ds-disaster-tweet-classification",
       "source": "../DS_NLP_Projekt",
       "kicker": "Natural Language Processing",
       "title": "Katastrophenmeldungen in Tweets erkennen",
       "metric_value": "0,82",
       "metric_label": "Recall der positiven Klasse bei Zielvorgabe 0,80",
-      "summary": "Leakage-arme Modellierung mit Out-of-Fold-Schwellenwahl. Der Recall wird bewusst gegen Precision eingetauscht, damit echte Meldungen nicht uebersehen werden.",
+      "summary": "Das Modell erkennt rund 82 von 100 tatsächlichen Katastrophenmeldungen im Test. Die Wahl der Entscheidungsschwelle zeigt, wie sich übersehene Meldungen und Fehlalarme gegeneinander abwägen lassen.",
       "chips": ["scikit-learn", "NLTK", "Bag of Words", "TF-IDF", "Logistische Regression"]
     },
     {
       "slug": "car-msrp-analysis",
-      "repo": "car-msrp-analysis",
+      "repo": "ds-car-msrp-analysis",
       "source": "../DS_PythonDA_Projekt",
       "kicker": "Explorative Datenanalyse",
       "title": "Preisbildung im Fahrzeugmarkt",
       "metric_value": "0,83",
       "metric_label": "Spearman-Korrelation Motorleistung zu Preis",
-      "summary": "11.090 Fahrzeuge der Baujahre 1995 bis 2017: Datenbereinigung, Feature Engineering und drei Korrelationsmasse im Vergleich.",
+      "summary": "Für 11.090 Fahrzeuge der Baujahre 1995 bis 2017 untersuche ich, wie Motorleistung, Fahrzeuggröße und Antrieb mit der Preisempfehlung zusammenhängen.",
       "chips": ["pandas", "NumPy", "seaborn", "Matplotlib", "EDA"]
     },
     {
       "slug": "cifar10-transfer-learning",
-      "repo": "cifar10-transfer-learning",
+      "repo": "ds-cifar10-transfer-learning",
       "source": "../DS_ComputerVision_Projekt",
       "kicker": "Computer Vision",
       "title": "Transfer Learning auf CIFAR-10",
       "metric_value": "0,6118",
-      "metric_label": "Test-Accuracy — eingefrorene Basis schlaegt Fine-Tuning",
+      "metric_label": "Test-Accuracy mit eingefrorener Modellbasis",
       "summary": "ResNet50 mit ImageNet-Gewichten. Das Fine-Tuning der letzten 100 Layer verschlechtert das Ergebnis um 4,25 Prozentpunkte; die Fehleranalyse zeigt, woran es liegt.",
       "chips": ["TensorFlow", "Keras", "ResNet50", "Transfer Learning", "Augmentierung"]
     },
     {
       "slug": "traveltide-customer-segmentation",
-      "repo": "traveltide-customer-segmentation",
+      "repo": "ds-traveltide-customer-segmentation",
       "source": "../DS_Mastery_Projekt",
-      "kicker": "Abschlussprojekt",
-      "title": "Kundensegmentierung fuer ein Bonusprogramm",
+      "kicker": "Kundenanalyse",
+      "title": "Kundensegmentierung für das TravelTide-Bonusprogramm",
       "metric_value": "5.998",
-      "metric_label": "aktive Kund:innen in drei Segmenten",
-      "summary": "Relationale Reise- und Sitzungsdaten werden zu Merkmalen auf Kundenebene verdichtet, per PCA reduziert und mit KMeans segmentiert. Inklusive Abschlusspraesentation.",
+      "metric_label": "aktive Kund:innen in fünf Segmenten",
+      "summary": "Welche Reisenden profitieren von einer kostenlosen Hotelnacht, welche von kostenlosem Aufgabegepäck? Fünf Kundensegmente liefern die Grundlage für unterschiedliche Angebote.",
       "chips": ["SQL", "pandas", "PCA", "KMeans", "Segmentierung"]
+    },
+    {
+      "slug": "retail-demand-forecast",
+      "repo": "ds-retail-demand-forecast",
+      "source": "build/fallstudien",
+      "case_study": "retail-demand-forecast.md",
+      "kicker": "Zeitreihenprognose",
+      "title": "Tagesabsatz einer Filiale in Guayas vorhersagen",
+      "metric_value": "5,53",
+      "metric_label": "Einheiten mittlere absolute Abweichung für den gezeigten Artikel",
+      "summary": "Eine Streamlit-Anwendung stellt den erwarteten und tatsächlichen Absatz für 90 Tage gegenüber.",
+      "chips": ["XGBoost", "MLflow", "Streamlit"]
+    },
+    {
+      "slug": "fifa-tableau",
+      "repo": "ds-fifa23-player-scouting",
+      "source": "build/fallstudien",
+      "case_study": "fifa-tableau.md",
+      "kicker": "Interaktive Datenvisualisierung",
+      "title": "Spielerprofile in FIFA 23 vergleichen",
+      "metric_value": "161",
+      "metric_label": "vertretene Nationen laut Projekt-Story",
+      "summary": "Eine Tableau-Story macht Potenzial, Sprintgeschwindigkeit und Marktwert für das Scouting vergleichbar.",
+      "chips": ["Tableau", "Boxplot", "Interaktive Karte"]
+    },
+    {
+      "slug": "unicorn-sales-analysis",
+      "repo": "ds-unicorn-profit-analysis",
+      "source": "build/fallstudien",
+      "case_study": "unicorn-sales-analysis.md",
+      "kicker": "Geschäftsanalyse · Gruppenprojekt",
+      "title": "Warum der Unicorn Store im Dezember Verlust machte",
+      "metric_value": "−7.339",
+      "metric_label": "Gewinn im Dezember 2018 in Geldeinheiten",
+      "summary": "Die Gruppe verfolgte den Monatsverlust bis zu stark rabattierten Bestellpositionen und leitete daraus einen Vorschlag für die Rabattfreigabe ab.",
+      "chips": ["SQL", "Tabellenkalkulation", "Tableau"]
     }
   ]
 }

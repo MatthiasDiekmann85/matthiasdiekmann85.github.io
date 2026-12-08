@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesabsatz einer Filiale in Guayas vorhersagen — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Eine Streamlit-Anwendung stellt den erwarteten und tatsächlichen Absatz für 90 Tage gegenüber.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Zeitreihenprognose</p>
+<h1>Tagesabsatz einer Filiale in Guayas vorhersagen</h1>
+<div class="page-head__meta">
+<span><strong>5,53</strong> &middot; Einheiten mittlere absolute Abweichung für den gezeigten Artikel</span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-retail-demand-forecast">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p>Wie viele Einheiten von Artikel 115894 werden an einem Tag in Filiale 24 verkauft? Die Streamlit-Demo zeigt die täglichen Prognosen für eine Filiale in der ecuadorianischen Provinz Guayas vom 1. Januar bis zum 31. März 2014. Grundlage sind die historischen Verkäufe von Corporación Favorita.</p>
+<h2 id="wie-gut-trifft-die-prognose-den-tagesbedarf">Wie gut trifft die Prognose den Tagesbedarf?</h2>
+<p>Für den gezeigten Artikel weicht die Prognose im Mittel um <strong>5,53 Einheiten pro Tag</strong> vom beobachteten Absatz ab. Über alle 90 Tage liegt die Summe der prognostizierten Verkäufe mit dem Faktor <strong>1,0002</strong> nahe an der tatsächlichen Summe. Über- und Unterschätzungen an einzelnen Tagen können sich dabei ausgleichen.</p>
+<p><img alt="Streamlit-Demo mit Tagesprognosen, Fehlermaßen und einer Tabelle für Filiale 24 und Artikel 115894" src="../assets/projekte/retail-demand-forecast/app_streamlit_final.png" /></p>
+<h2 id="modellwahl-und-geltungsbereich">Modellwahl und Geltungsbereich</h2>
+<p>Für die Modellwahl wurden die Verkäufe zeitlich aufgeteilt. Die abgestimmte XGBoost-Variante erreichte unter den verglichenen Kandidaten den niedrigsten mittleren absoluten Fehler auf den Validierungsdaten (<strong>2,4451</strong>). Beim quadratisch gewichteten Fehler RMSE lag die XGBoost-Basisvariante knapp vorn. Die Testdaten blieben bei der Modellwahl außen vor.</p>
+<p>Der Validierungswert beschreibt den Modellvergleich. Die <strong>5,53 Einheiten</strong> beziehen sich speziell auf die in der App gezeigte Reihe. Für die Demo wurde eine Reihe mit vollständiger Abdeckung und günstigen Fehlerwerten ausgewählt. Wer die Prognose für weitere Artikel einsetzen möchte, braucht deren jeweilige Fehlerverteilung.</p>
+<h2 id="demo-ausprobieren">Demo ausprobieren</h2>
+<p>Im Projektordner installiert <code>pip install -r requirements.txt</code> die Abhängigkeiten. Mit <code>streamlit run app/main.py</code> öffnet sich die Demo lokal. Die Tagesprognosen für Filiale 24 und Artikel 115894 bringt das Repository mit. Die <a href="https://github.com/MatthiasDiekmann85/ds-retail-demand-forecast#readme">Anleitung im Projekt</a> beschreibt auch, welche sechs Dateien für eine Wiederholung der vollständigen Analyse unter <code>data/raw/</code> liegen müssen. <a href="https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/data">Originaldaten bei Kaggle</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

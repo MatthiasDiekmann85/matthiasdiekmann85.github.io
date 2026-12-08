@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preisbildung im Fahrzeugmarkt — Portfolio Matthias Diekmann</title>
-<meta name="description" content="11.090 Fahrzeuge der Baujahre 1995 bis 2017: Datenbereinigung, Feature Engineering und drei Korrelationsmasse im Vergleich.">
+<meta name="description" content="Für 11.090 Fahrzeuge der Baujahre 1995 bis 2017 untersuche ich, wie Motorleistung, Fahrzeuggröße und Antrieb mit der Preisempfehlung zusammenhängen.">
 <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../assets/favicon/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,20 +37,19 @@
 <h1>Preisbildung im Fahrzeugmarkt</h1>
 <div class="page-head__meta">
 <span><strong>0,83</strong> &middot; Spearman-Korrelation Motorleistung zu Preis</span>
-<span><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis">Repository auf GitHub</a></span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis">Repository auf GitHub</a></span>
 </div>
 </div>
 <div class="shell readme">
-<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
 <p>Dieses Portfolio-Projekt bereinigt, transformiert und analysiert einen Datensatz mit technischen Fahrzeugmerkmalen, Verbrauchsangaben, Popularität und unverbindlichen Preisempfehlungen (MSRP). Im Mittelpunkt stehen eine nachvollziehbare Datenaufbereitung, Feature Engineering und die Frage, wie Leistung, Fahrzeuggröße, Antrieb und Verbrauch mit dem Preis zusammenhängen.</p>
 <h2 id="aufgabenstellung-lösung-und-ergebnispräsentation">Aufgabenstellung, Lösung und Ergebnispräsentation</h2>
 <p>Die drei zentralen Projektartefakte gehören fachlich zusammen:</p>
 <ol>
-<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis_assignment.ipynb">Aufgabenstellung</a> – beschreibt Datensatz, Analysefragen und erwartete Arbeitsschritte.</li>
-<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">Finales Analyse-Notebook</a> – dokumentiert Datenbereinigung, Feature Engineering, Auswertungen und Interpretation.</li>
-<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/presentation/analyse_des_fahrzeugdatensatzes.pdf">Ergebnispräsentation</a> – fasst Problem, Vorgehen, wichtigste Visualisierungen und Handlungsempfehlungen auf neun Seiten zusammen.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/notebooks/python_data_analysis_assignment.ipynb">Aufgabenstellung</a> – beschreibt Datensatz, Analysefragen und erwartete Arbeitsschritte.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">Finales Analyse-Notebook</a> – dokumentiert Datenbereinigung, Feature Engineering, Auswertungen und Interpretation.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/presentation/analyse_des_fahrzeugdatensatzes.pdf">Ergebnispräsentation</a> – fasst Problem, Vorgehen, wichtigste Visualisierungen und Handlungsempfehlungen auf neun Seiten zusammen.</li>
 </ol>
-<p>Die Präsentation entstand im Fortbildungsteam von Claudia Tagbo, Matthias Diekmann und Sadiq Qais. Diese sichtbare Team-Attribution bleibt als fachlich korrekte Urheberangabe erhalten.</p>
+<p>Die Präsentation entstand in einem Team.</p>
 <h2 id="zentrale-ergebnisse">Zentrale Ergebnisse</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -102,7 +101,7 @@
 </ol>
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Die lokale Projektdatei ist bytegleich mit <code>data.csv</code> aus dem Kaggle-Datensatz <a href="https://www.kaggle.com/datasets/CooperUnion/cardataset">Car Features and MSRP</a> von CooperUnion/Jeffrey Shih. Kaggle beschreibt die Daten als aus Edmunds- und Twitter-Informationen zusammengestellt, weist die Lizenz aber als <strong>Unknown</strong> aus. Deshalb enthält dieses Repository weder die Rohdaten noch die beiden zeilenweisen bereinigten Exporte.</p>
-<p>Download, SHA-256, Schema und Ablagehinweise stehen in <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/data/README.md">data/README.md</a>.</p>
+<p>Download, SHA-256, Schema und Ablagehinweise stehen in <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/data/README.md">data/README.md</a>.</p>
 <h2 id="methodik-und-pipeline">Methodik und Pipeline</h2>
 <ol>
 <li>Struktur, Datentypen und fehlende Werte prüfen.</li>
@@ -124,7 +123,7 @@
 <li>Die Median-Imputation für fehlende Leistungswerte hält alle Zeilen im Datensatz, kann aber Streuung und Korrelationen glätten.</li>
 <li>Die Analyse belässt Duplikate im Datensatz. Dadurch können häufig wiederholte Fahrzeugvarianten gruppierte Ergebnisse stärker gewichten.</li>
 </ul>
-<p>Die vollständigen aggregierten Tabellen stehen unter <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/tree/main/results">results</a>. Die Diagramme wurden unverändert aus den gespeicherten Notebook-Ausgaben extrahiert.</p>
+<p>Die vollständigen aggregierten Tabellen stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/tree/main/results">results</a>. Die Diagramme wurden unverändert aus den gespeicherten Notebook-Ausgaben extrahiert.</p>
 <p><img alt="Durchschnittlicher MSRP nach Fahrzeuggröße" src="../assets/projekte/car-msrp-analysis/average_msrp_by_vehicle_size.png" /></p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
@@ -160,9 +159,9 @@ python -B -m unittest discover -s tests -v
 <p>Das finale Analyse-Notebook verwendet <code>google.colab.files.upload()</code> und ist daher für eine erneute Ausführung in Google Colab vorgesehen:</p>
 <ol>
 <li><code>data.csv</code> über die offizielle Kaggle-Seite beziehen.</li>
-<li><a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">notebooks/python_data_analysis.ipynb</a> in Colab öffnen.</li>
+<li><a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/notebooks/python_data_analysis.ipynb">notebooks/python_data_analysis.ipynb</a> in Colab öffnen.</li>
 <li>Beim Upload-Dialog <code>data.csv</code> auswählen.</li>
-<li>Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen <a href="https://github.com/MatthiasDiekmann85/car-msrp-analysis/blob/main/results/metrics.json">results/metrics.json</a> prüfen.</li>
+<li>Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/blob/main/results/metrics.json">results/metrics.json</a> prüfen.</li>
 </ol>
 <p>Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>

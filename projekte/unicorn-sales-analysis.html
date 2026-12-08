@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum der Unicorn Store im Dezember Verlust machte — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Die Gruppe verfolgte den Monatsverlust bis zu stark rabattierten Bestellpositionen und leitete daraus einen Vorschlag für die Rabattfreigabe ab.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Geschäftsanalyse · Gruppenprojekt</p>
+<h1>Warum der Unicorn Store im Dezember Verlust machte</h1>
+<div class="page-head__meta">
+<span><strong>−7.339</strong> &middot; Gewinn im Dezember 2018 in Geldeinheiten</span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-unicorn-profit-analysis">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p>Im Dezember 2018 machte der Unicorn Store trotz Weihnachtsgeschäft Verlust. In unserem Gruppenprojekt haben wir die Verkäufe mit SQL, Tabellenkalkulation und Tableau untersucht. Die Tableau-Story war zugleich unsere gemeinsame Präsentation.</p>
+<p><a href="https://public.tableau.com/views/Unicorn_17537098370850/Unicorn">Interaktive Profitanalyse öffnen</a> · <a href="https://github.com/MatthiasDiekmann85/ds-unicorn-profit-analysis/blob/main/presentation/handout/Unicorn_Handout.pdf">Handout zur Analyse (PDF auf GitHub)</a></p>
+<h2 id="wo-entstand-der-verlust">Wo entstand der Verlust?</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Ausschnitt im Dezember 2018</th>
+<th style="text-align: right;">Gewinn in Geldeinheiten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gesamter Store</td>
+<td style="text-align: right;">−7.339</td>
+</tr>
+<tr>
+<td>Segment Corporate</td>
+<td style="text-align: right;">−8.021</td>
+</tr>
+<tr>
+<td>Positionen mit mehr als 40 % Rabatt</td>
+<td style="text-align: right;">−16.151</td>
+</tr>
+</tbody>
+</table></div>
+<p>Allein das Corporate-Segment verlor mehr als der Store insgesamt. Die übrigen Segmente glichen zusammen einen Teil dieses Verlusts aus. Der Blick auf die Rabatte grenzt die Untersuchung weiter ein: Wenige hochpreisige, stark rabattierte Positionen fielen besonders ins Gewicht. Segment und Rabattgruppe überschneiden sich, deshalb lassen sich die beiden Beträge nicht addieren.</p>
+<h2 id="welche-entscheidung-folgt-daraus">Welche Entscheidung folgt daraus?</h2>
+<p>In der Story sind wir vom Monatsverlust über Umsatz und Rabatte zu Segmenten und einzelnen Verkäufen gegangen. Unsere Empfehlung war, bei hohen Rabatten den erwarteten Gewinn pro Position sichtbar zu machen und verlustbringende Angebote vor der Freigabe zu prüfen. Damit erhält der Vertrieb einen konkreten Anlass, bei einem einzelnen Angebot einzugreifen.</p>
+<p><a href="https://public.tableau.com/views/Unicorn_17537098370850/Unicorn"><img alt="Originalvorschau der gemeinsam präsentierten Tableau-Story zur Profitanalyse" src="../assets/projekte/unicorn-sales-analysis/tableau-story.png" /></a></p>
+<p><a href="https://public.tableau.com/views/Unicorn_17537098370850/Unicorn">Gemeinsame Präsentation auf Tableau Public öffnen</a></p>
+<p>Die Beträge beziehen sich auf die in Tableau und der Tabellenkalkulation verwendete Fassung mit 9.994 Positionen. Der SQL-Export enthält 9.997 Zeilen. Die drei zusätzlichen Zeilen sind im vorhandenen Abgleich keinem konkreten Verkauf zugeordnet.</p>
+<p>Die Datenbasis ist eine bearbeitete Fassung des <a href="https://help.tableau.com/current/pro/desktop/en-gb/find_good_datasets.htm">Tableau-Beispieldatensatzes Sample – Superstore</a>.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-16); }
 
 body {
   margin: 0;
@@ -38,7 +38,7 @@ body {
   line-height: var(--lh-normal);
 }
 
-h1, h2, h3, h4 { line-height: var(--lh-tight); letter-spacing: var(--ls-tight); margin: 0; }
+h1, h2, h3, h4 { line-height: var(--lh-tight); letter-spacing: var(--ls-tight); margin: 0; overflow-wrap: anywhere; }
 p { margin: 0; }
 
 a { color: var(--text-link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
@@ -80,6 +80,7 @@ a:hover { color: var(--text-link-hover); }
 [data-theme="dark"] .site-header__logo .logo-dark { display: block; }
 
 .site-nav { margin-left: auto; display: flex; align-items: center; gap: var(--space-5); }
+.site-nav__links { display: flex; gap: var(--space-3); }
 .site-nav a {
   color: var(--text-secondary); text-decoration: none;
   font-size: var(--fs-ui-base); font-weight: var(--fw-medium);
@@ -148,7 +149,7 @@ a:hover { color: var(--text-link-hover); }
 /* ---- Projektraster ---- */
 .project-grid {
   display: grid; gap: var(--space-5);
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   list-style: none; margin: 0; padding: 0;
 }
 .project-card {
@@ -176,6 +177,7 @@ a:hover { color: var(--text-link-hover); }
   border-block: var(--border-hairline) solid var(--app-line-soft);
 }
 .metric__value {
+  white-space: nowrap;
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: var(--fs-3xl); font-weight: var(--fw-semibold);
   color: var(--text-primary); line-height: var(--lh-tight);
@@ -203,7 +205,7 @@ a:hover { color: var(--text-link-hover); }
 .breadcrumb { font-size: var(--fs-ui-sm); color: var(--text-muted); margin-bottom: var(--space-4); }
 .breadcrumb a { color: var(--text-secondary); }
 
-.readme { padding-block: var(--space-10); max-width: 46rem; }
+.readme { padding-block: var(--space-10); max-width: 46rem; overflow-wrap: anywhere; }
 .readme h1 { font-size: var(--fs-2xl); margin-block: var(--space-10) var(--space-4); }
 .readme h2 { font-size: var(--fs-xl); margin-block: var(--space-10) var(--space-4); padding-bottom: var(--space-2); border-bottom: var(--border-hairline) solid var(--app-line-soft); }
 .readme h3 { font-size: var(--fs-lg); margin-block: var(--space-6) var(--space-3); }
@@ -269,5 +271,5 @@ a:hover { color: var(--text-link-hover); }
   .hero { padding-block: var(--space-12); }
   .hero h1 { font-size: var(--fs-3xl); }
   .site-nav { gap: var(--space-3); }
-  .site-nav__links { display: none; }
+  .site-header__inner { flex-wrap: wrap; gap: var(--space-2); }
 }

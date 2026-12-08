@@ -1,4 +1,4 @@
-"""Erzeugt die Portfolio-Site aus den README-Dateien der Projektrepositories.
+"""Erzeugt die Portfolio-Site aus Projekt-READMEs und lokalen Fallstudien.
 
 Die README-Datei eines Projekts bleibt die inhaltliche Quelle der Wahrheit.
 Dieses Skript liest sie, uebernimmt die referenzierten Ergebnisgrafiken und
@@ -42,7 +42,7 @@ def head(title, description, depth, theme_script=True):
         "<title>%s</title>" % html.escape(title),
         '<meta name="description" content="%s">' % html.escape(description),
         '<link rel="icon" href="%sassets/favicon/favicon.svg" type="image/svg+xml">' % up,
-        '<link rel="apple-touch-icon" href="%sassets/favicon/apple-touch-icon.svg">' % up,
+        '<link rel="apple-touch-icon" href="%sassets/favicon/apple-touch-icon.png">' % up,
         '<link rel="manifest" href="%sassets/favicon/site.webmanifest">' % up,
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -188,7 +188,7 @@ def wrap_tables(html_text):
 
 
 def project_page(p, body_html):
-    repo_url = "https://github.com/%s/%s" % (OWNER, p["repo"])
+    repo_url = "https://github.com/%s/%s" % (OWNER, p["repo"]) if p.get("repo") else None
     return "\n".join([
         head("%s — Portfolio Matthias Diekmann" % p["title"], p["summary"], 1),
         header(1, "projekte"),
@@ -199,13 +199,10 @@ def project_page(p, body_html):
         '<div class="page-head__meta">',
         '<span><strong>%s</strong> &middot; %s</span>' % (
             html.escape(p["metric_value"]), html.escape(p["metric_label"])),
-        '<span><a href="%s">Repository auf GitHub</a></span>' % repo_url,
+        '<span><a href="%s">Repository auf GitHub</a></span>' % repo_url if repo_url else "",
         "</div>",
         "</div>",
         '<div class="shell readme">',
-        '<p class="note">Dieser Text wird unveraendert aus der README-Datei des '
-        'Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; '
-        '<a href="%s">der vollstaendige Projektstand liegt auf GitHub</a>.</p>' % repo_url,
         body_html,
         "</div>",
         "</main>",
@@ -214,7 +211,8 @@ def project_page(p, body_html):
 
 
 def card(p):
-    repo_url = "https://github.com/%s/%s" % (OWNER, p["repo"])
+    repo_link = ('    <a href="https://github.com/%s/%s">Repository</a>' % (OWNER, p["repo"])
+                 if p.get("repo") else "")
     chips = "".join('<li class="chip">%s</li>' % html.escape(c) for c in p["chips"])
     return """<li class="project-card">
   <p class="project-card__kicker">{kicker}</p>
@@ -227,30 +225,28 @@ def card(p):
   <ul class="chips">{chips}</ul>
   <p class="project-card__links">
     <a href="projekte/{slug}.html">Projektseite</a>
-    <a href="{repo}">Repository</a>
+{repo_link}
   </p>
 </li>""".format(kicker=html.escape(p["kicker"]), slug=p["slug"],
                 title=html.escape(p["title"]), value=html.escape(p["metric_value"]),
                 label=html.escape(p["metric_label"]), summary=html.escape(p["summary"]),
-                chips=chips, repo=repo_url)
+                chips=chips, repo_link=repo_link)
 
 
 def index_page(projects):
     return "\n".join([
         head(CONFIG_DATA["site_title"],
-             "Fuenf abgeschlossene Data-Science-Projekte von Matthias Diekmann: "
-             "Machine Learning, NLP, Computer Vision, explorative Datenanalyse und Segmentierung.",
+             "Data-Science-Projekte von Matthias Diekmann zu Prognosen, Visualisierung, "
+             "Machine Learning, Sprachverarbeitung und Bildklassifikation.",
              0),
         header(0, ""),
         '<main id="inhalt">',
         '<section class="hero">',
         '<div class="shell">',
-        '<p class="hero__claim">Data &middot; AI &middot; Automation</p>',
-        "<h1>Data Science, nachvollziehbar belegt</h1>",
-        '<p class="hero__lead">Ich bin Matthias Diekmann. Hier liegen fuenf abgeschlossene '
-        'Projekte aus meiner Data-Science-Ausbildung — jedes mit dokumentierter Methodik, '
-        'gepruefter Datenherkunft, offen benannten Grenzen und automatisch getesteten '
-        'Repositorien.</p>',
+        "<h1>Matthias Diekmann · Data-Science-Portfolio</h1>",
+        '<p class="hero__lead">In meinen Projekten untersuche ich '
+        'unter anderem, wie sich Absatz vorhersagen lässt, wo Rabatte Verluste verursachen '
+        'und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>',
         '<p class="hero__actions">'
         '<a class="button button--primary" href="#projekte">Projekte ansehen</a>'
         '<a class="button button--ghost" href="https://github.com/%s">GitHub-Profil</a>'
@@ -260,9 +256,6 @@ def index_page(projects):
         '<section class="section shell" id="projekte">',
         '<div class="section__head">',
         "<h2>Projekte</h2>",
-        "<p>Jedes Projekt ist ein eigenstaendiges, oeffentliches Repository mit Notebook, "
-        "aggregierten Ergebnissen und einem automatisierten Repository-Vertrag. Die Kennzahl "
-        "auf der Kachel stammt aus dem jeweils dokumentierten Lauf.</p>",
         "</div>",
         '<ul class="project-grid">',
         "\n".join(card(p) for p in projects),
@@ -270,15 +263,10 @@ def index_page(projects):
         "</section>",
         '<section class="section shell" id="kontakt">',
         '<div class="section__head">',
-        "<h2>Arbeitsweise und Kontakt</h2>",
-        "<p>Die Projekte entstanden im Rahmen einer Data-Science-Fortbildung. Sie zeigen "
-        "bewusst auch, wo ein Ansatz an Grenzen stoesst: Jedes README benennt Annahmen, "
-        "methodische Schwaechen und die naechsten sinnvollen Schritte.</p>",
+        "<h2>Kontakt</h2>",
         "</div>",
-        '<p class="note">Rohdaten sind in keinem Repository enthalten. Herkunft, Lizenzlage '
-        "und Pruefsummen der verwendeten Datensaetze sind je Projekt dokumentiert.</p>",
         '<p style="margin-top:var(--space-6)"><a class="button button--primary" '
-        'href="https://github.com/%s">Alle Repositories auf GitHub</a></p>' % OWNER,
+        'href="https://github.com/%s">GitHub-Profil von Matthias Diekmann</a></p>' % OWNER,
         "</section>",
         "</main>",
         footer(0),
@@ -296,7 +284,7 @@ def main():
 
     for p in projects:
         source_dir = os.path.normpath(os.path.join(ROOT, p["source"]))
-        readme = os.path.join(source_dir, "README.md")
+        readme = os.path.join(source_dir, p.get("case_study", "README.md"))
         if not os.path.isfile(readme):
             missing.append(p["slug"])
             print("FEHLER: README nicht gefunden: %s" % readme)
@@ -304,8 +292,10 @@ def main():
         print("== %s" % p["slug"])
         md_text = io.open(readme, encoding="utf-8").read()
         md_text = strip_badge_and_title(md_text)
-        md_text, images = copy_images(md_text, source_dir, p["slug"])
-        md_text, links = rewrite_repo_links(md_text, OWNER, p["repo"])
+        images, links = [], 0
+        if "case_study" not in p:
+            md_text, images = copy_images(md_text, source_dir, p["slug"])
+            md_text, links = rewrite_repo_links(md_text, OWNER, p["repo"])
         body = markdown.markdown(
             md_text,
             extensions=MD_EXTENSIONS + ["toc"],

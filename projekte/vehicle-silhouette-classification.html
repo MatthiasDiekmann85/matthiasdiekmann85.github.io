@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fahrzeugklassifikation aus Silhouettenmerkmalen — Portfolio Matthias Diekmann</title>
-<meta name="description" content="Vier ueberwachte Verfahren im direkten Vergleich, dazu PCA, K-Means und DBSCAN auf derselben Datenbasis ohne Zielvariable.">
+<meta name="description" content="Wie gut lassen sich Busse, Pkw und Transporter an ihrer Silhouette erkennen? Ich vergleiche vier Klassifikationsverfahren und prüfe, welche Gruppen sich ohne bekannte Fahrzeugklasse ergeben.">
 <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../assets/favicon/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +37,10 @@
 <h1>Fahrzeugklassifikation aus Silhouettenmerkmalen</h1>
 <div class="page-head__meta">
 <span><strong>97,06 %</strong> &middot; Holdout-Accuracy der SVM mit RBF-Kernel</span>
-<span><a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification">Repository auf GitHub</a></span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification">Repository auf GitHub</a></span>
 </div>
 </div>
 <div class="shell readme">
-<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
 <p>Dieses Projekt untersucht, wie gut sich Fahrzeuge allein anhand von 18 geometrischen Silhouettenmerkmalen unterscheiden lassen. Zwei komplementäre Analysen betrachten dieselbe Datenbasis: eine überwachte Klassifikation mit bekannten Klassenlabels und ein unüberwachtes Clustering ohne Nutzung der Labels beim Modelltraining.</p>
 <h2 id="ziel">Ziel</h2>
 <p>Der Supervised-Teil vergleicht logistische Regression, Random Forest sowie lineare und RBF-basierte Support Vector Machines für die Klassen <code>bus</code>, <code>car</code> und <code>van</code>. Der Unsupervised-Teil prüft mit PCA, K-Means und DBSCAN, ob die geometrischen Merkmale auch ohne Zielvariable eine belastbare Clusterstruktur bilden.</p>
@@ -104,7 +103,7 @@
 <p><img alt="Confusion Matrices der vier überwachten Modelle" src="../assets/projekte/vehicle-silhouette-classification/supervised_confusion_matrices.png" /></p>
 <p>K-Means erreicht bei <code>k=3</code> den höchsten gespeicherten Silhouette-Score. Die Clustergrößen <code>233</code>, <code>435</code> und <code>8</code> zeigen jedoch, dass die unüberwachte Struktur deutlich unausgewogener ist als die bekannten Fahrzeugklassen. DBSCAN bildet bei den geprüften Parametern nur zwei Cluster und markiert rund 10,8 % der Trainingspunkte als Rauschen.</p>
 <p><img alt="Silhouette-Scores der geprüften K-Means-Modelle" src="../assets/projekte/vehicle-silhouette-classification/kmeans_silhouette_scores.png" /></p>
-<p>Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/tree/main/results">results</a>.</p>
+<p>Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/tree/main/results">results</a>.</p>
 <h2 id="methodik">Methodik</h2>
 <h3 id="gemeinsame-vorbereitung">Gemeinsame Vorbereitung</h3>
 <ol>
@@ -128,8 +127,8 @@
 </ol>
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Grundlage ist der UCI-Datensatz <a href="https://archive.ics.uci.edu/dataset/149/statlog%2Bvehicle%2Bsilhouettes">Statlog (Vehicle Silhouettes)</a>, DOI <code>10.24432/C5HG6N</code>, von Pete Mowforth und Barry Shepherd. UCI veröffentlicht ihn unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p>Die im Projektlauf verwendete <code>vehicle.csv</code> enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte <code>class</code>. Ihr SHA-256 ist <code>041f174218c1762eb8f368343274b6f9f1fddb5e40d7f540852ecb2efc42e8ac</code>. Der in beiden finalen Notebooks referenzierte Download wurde read-only geprüft und ist byteidentisch mit dieser lokalen Projektdatei.</p>
-<p>Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<p>Die im Projektlauf verwendete <code>vehicle.csv</code> enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte <code>class</code>.</p>
+<p>Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
 ├── .github/
@@ -160,7 +159,7 @@ pip install -r requirements.txt
 </code></pre>
 <p>Für eine lokale Ausführung:</p>
 <ol>
-<li>Die benötigte Datei gemäß <a href="https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/blob/main/data/README.md">Datenhinweis</a> als <code>data/vehicle.csv</code> bereitstellen.</li>
+<li>Die benötigte Datei gemäß <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">Datenhinweis</a> als <code>data/vehicle.csv</code> bereitstellen.</li>
 <li>Jupyter oder die Notebook-Unterstützung einer IDE verwenden.</li>
 <li>Das jeweilige Notebook aus dem Ordner <code>notebooks</code> öffnen und nur bei passender Datenbasis vollständig ausführen.</li>
 </ol>

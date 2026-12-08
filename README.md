@@ -1,25 +1,29 @@
 # Data-Science-Portfolio
 
-Quellcode der Portfolio-Site von Matthias Diekmann. Die Site buendelt fuenf
-abgeschlossene Data-Science-Projekte und wird ueber GitHub Pages unter
-<https://matthiasdiekmann85.github.io> ausgeliefert.
+Die Portfolio-Site von Matthias Diekmann stellt acht Data-Science-Projekte vor.
+Die fertig erzeugte [Startseite](index.html) lässt sich lokal im Browser öffnen.
+Die öffentliche Freischaltung über GitHub Pages erfolgt nach der gemeinsamen
+Freigabe der Projekt-Repositories und der Site.
 
 ## Grundsatz
 
-**Die README-Datei eines Projektrepositories ist die inhaltliche Quelle der
-Wahrheit.** Die Projektseiten dieser Site werden daraus erzeugt und niemals
-parallel gepflegt. Kennzahlen werden hier weder berechnet noch neu formuliert;
-sie stammen aus dem jeweils dokumentierten Projektlauf.
+Fünf Projektseiten werden aus den READMEs der Projektrepositories erzeugt.
+Für die drei Fallstudien in `build/fallstudien/` dienen der vorhandene Time-Series-Projektstand,
+die FIFA-Arbeitsmappe und die gemeinsame Unicorn-Präsentation als Quellen.
+Screenshot und Tableau-Vorschaubilder sind unveränderte Kopien aus den Projekten.
 
 ## Projekte
 
-| Projekt | Repository |
+| Projekt | Repository oder Fallstudie |
 |---|---|
-| Fahrzeugklassifikation aus Silhouettenmerkmalen | [vehicle-silhouette-classification](https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification) |
-| Katastrophenmeldungen in Tweets erkennen | [disaster-tweet-classification](https://github.com/MatthiasDiekmann85/disaster-tweet-classification) |
-| Preisbildung im Fahrzeugmarkt | [car-msrp-analysis](https://github.com/MatthiasDiekmann85/car-msrp-analysis) |
-| Transfer Learning auf CIFAR-10 | [cifar10-transfer-learning](https://github.com/MatthiasDiekmann85/cifar10-transfer-learning) |
-| Kundensegmentierung fuer ein Bonusprogramm | [traveltide-customer-segmentation](https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation) |
+| Fahrzeugklassifikation aus Silhouettenmerkmalen | [ds-vehicle-silhouette-classification](https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification) |
+| Katastrophenmeldungen in Tweets erkennen | [ds-disaster-tweet-classification](https://github.com/MatthiasDiekmann85/ds-disaster-tweet-classification) |
+| Preisbildung im Fahrzeugmarkt | [ds-car-msrp-analysis](https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis) |
+| Transfer Learning auf CIFAR-10 | [ds-cifar10-transfer-learning](https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning) |
+| Kundensegmentierung fuer ein Bonusprogramm | [ds-traveltide-customer-segmentation](https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation) |
+| Tagesabsatz in Guayas | [Zeitreihenprognose](projekte/retail-demand-forecast.html) · [ds-retail-demand-forecast](https://github.com/MatthiasDiekmann85/ds-retail-demand-forecast) |
+| Spielerprofile in FIFA 23 | [Tableau-Story](projekte/fifa-tableau.html) · [ds-fifa23-player-scouting](https://github.com/MatthiasDiekmann85/ds-fifa23-player-scouting) |
+| Unicorn Store | [Profitanalyse der Gruppe](projekte/unicorn-sales-analysis.html) · [ds-unicorn-profit-analysis](https://github.com/MatthiasDiekmann85/ds-unicorn-profit-analysis) |
 
 ## Aufbau
 

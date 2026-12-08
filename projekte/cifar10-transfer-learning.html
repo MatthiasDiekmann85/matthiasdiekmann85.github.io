@@ -6,7 +6,7 @@
 <title>Transfer Learning auf CIFAR-10 — Portfolio Matthias Diekmann</title>
 <meta name="description" content="ResNet50 mit ImageNet-Gewichten. Das Fine-Tuning der letzten 100 Layer verschlechtert das Ergebnis um 4,25 Prozentpunkte; die Fehleranalyse zeigt, woran es liegt.">
 <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../assets/favicon/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,14 +36,12 @@
 <p class="breadcrumb"><a href="../index.html">Portfolio</a> / Computer Vision</p>
 <h1>Transfer Learning auf CIFAR-10</h1>
 <div class="page-head__meta">
-<span><strong>0,6118</strong> &middot; Test-Accuracy — eingefrorene Basis schlaegt Fine-Tuning</span>
-<span><a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning">Repository auf GitHub</a></span>
+<span><strong>0,6118</strong> &middot; Test-Accuracy mit eingefrorener Modellbasis</span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning">Repository auf GitHub</a></span>
 </div>
 </div>
 <div class="shell readme">
-<p class="note">Dieser Text wird unveraendert aus der README-Datei des Repositories erzeugt. Sie bleibt die Quelle der Wahrheit; <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning">der vollstaendige Projektstand liegt auf GitHub</a>.</p>
 <p>Dieses Computer-Vision-Projekt klassifiziert 32×32-RGB-Bilder des CIFAR-10-Datensatzes in zehn Objektklassen. Im Mittelpunkt stehen ein nachvollziehbarer Transfer-Learning-Workflow, der direkte Vergleich von eingefrorener Feature-Basis und Fine-Tuning sowie eine klassenbezogene Fehleranalyse.</p>
-<p>Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung.</p>
 <h2 id="ergebnis">Ergebnis</h2>
 <p>Das ausgewählte Modell verwendet eine mit ImageNet-Gewichten vortrainierte ResNet50-Basis und einen regulierten Klassifikationskopf. Das reine Head-Training mit eingefrorener Basis war im gespeicherten Lauf besser als das anschließende Fine-Tuning der letzten 100 ResNet-Layer.</p>
 <div class="table-scroll"><table>
@@ -74,7 +72,7 @@
 </table></div>
 <p>Für das ausgewählte Phase-1-Modell ergeben sich bei 10.000 Testbildern 6.118 korrekte und 3.882 falsche Klassifikationen. Der Macro-F1 beträgt 0,607. <code>ship</code> ist mit F1 = 0,701 die stärkste, <code>cat</code> mit F1 = 0,453 die schwächste Klasse. Häufige Verwechslungen wie <code>cat → dog</code>, <code>dog → cat</code> und <code>deer → frog</code> zeigen den fachlichen Trade-off: Das Modell erkennt mehrere visuell markante Klassen ordentlich, bleibt bei ähnlichen, stark heruntergerechneten Objektformen aber fehleranfällig.</p>
 <p><img alt="Confusion Matrix des ausgewählten Phase-1-Modells" src="../assets/projekte/cifar10-transfer-learning/confusion_matrix_test.png" /></p>
-<p>Die vollständigen aggregierten Kennzahlen stehen in <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/metrics.json">metrics.json</a>, im <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/classification_report.csv">Classification Report</a> und im <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/model_comparison.csv">Modellvergleich</a>. Die visuelle Fehleranalyse wird durch den <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/eda_pairwise_comparisons_v1.png">Klassenpaarvergleich</a> sowie Beispiele für <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/misclf_deer_to_frog_v1.png">deer → frog</a>, <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/misclf_bird_to_frog_v1.png">bird → frog</a> und <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/results/misclf_cat_to_frog_v1.png">cat → frog</a> nachvollziehbar.</p>
+<p>Die vollständigen aggregierten Kennzahlen stehen in <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/metrics.json">metrics.json</a>, im <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/classification_report.csv">Classification Report</a> und im <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/model_comparison.csv">Modellvergleich</a>. Die visuelle Fehleranalyse wird durch den <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/eda_pairwise_comparisons_v1.png">Klassenpaarvergleich</a> sowie Beispiele für <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/misclf_deer_to_frog_v1.png">deer → frog</a>, <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/misclf_bird_to_frog_v1.png">bird → frog</a> und <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/results/misclf_cat_to_frog_v1.png">cat → frog</a> nachvollziehbar.</p>
 <h2 id="methodik">Methodik</h2>
 <ol>
 <li>CIFAR-10 über <code>tf.keras.datasets.cifar10.load_data()</code> laden und Shapes, Datentypen sowie Klassenbelegung prüfen.</li>
@@ -89,7 +87,7 @@
 <p>Phase 1 bleibt das Hauptmodell, weil sie auf dem unveränderten offiziellen Testset sowohl die höhere Accuracy als auch den niedrigeren Loss erreicht. Das Fine-Tuning verschlechtert die Accuracy um 4,25 Prozentpunkte. Mehr trainierbare Parameter sind hier also kein automatischer Gewinn; bei nur 8.000 effektiven Trainingsbildern nach dem Validation Split überwiegt vermutlich das Risiko einer ungünstigen Anpassung der vortrainierten Merkmale.</p>
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Verwendet wurde <a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10 von Alex Krizhevsky, Vinod Nair und Geoffrey Hinton</a>. Die <a href="https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data">TensorFlow-API</a> liefert 50.000 Trainings- und 10.000 Testbilder samt Labels.</p>
-<p>Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in <a href="https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<p>Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <p>Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von einer Weitergabe der CIFAR-10-Rohbilder getrennt.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.

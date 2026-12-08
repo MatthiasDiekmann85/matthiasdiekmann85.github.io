@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spielerprofile in FIFA 23 vergleichen — Portfolio Matthias Diekmann</title>
+<meta name="description" content="Eine Tableau-Story macht Potenzial, Sprintgeschwindigkeit und Marktwert für das Scouting vergleichbar.">
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../assets/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('mdds-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__logo" href="../index.html" aria-label="Startseite des Portfolios">
+      <img class="logo-light" src="../assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
+      <img class="logo-dark" src="../assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <span class="site-nav__links"><a href="../index.html#projekte" aria-current="page">Projekte</a> <a href="../index.html#kontakt">Kontakt</a></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dunkel</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<div class="shell page-head">
+<p class="breadcrumb"><a href="../index.html">Portfolio</a> / Interaktive Datenvisualisierung</p>
+<h1>Spielerprofile in FIFA 23 vergleichen</h1>
+<div class="page-head__meta">
+<span><strong>161</strong> &middot; vertretene Nationen laut Projekt-Story</span>
+<span><a href="https://github.com/MatthiasDiekmann85/ds-fifa23-player-scouting">Repository auf GitHub</a></span>
+</div>
+</div>
+<div class="shell readme">
+<p>Wie schnell sind Spieler in derselben Preisklasse? Und bei welchen Spielern liegt das Potenzial deutlich über der aktuellen Bewertung? Für diese Fragen habe ich in Tableau die Profile von <strong>18.446 Spielern aus 161 Nationen</strong> verglichen.</p>
+<p><a href="https://public.tableau.com/app/profile/matthias.diekmann/viz/Fifa23_Data/Story1">Interaktive Scouting-Story öffnen</a></p>
+<h2 id="tempo-und-marktwert">Tempo und Marktwert</h2>
+<p>Ein Boxplot ordnet die Spieler nach Marktwert in Gruppen von jeweils zehn Millionen Euro und zeigt für jede Gruppe die Verteilung der Sprintgeschwindigkeit. Damit lässt sich ablesen, wie schnell der mittlere Spieler einer Preisgruppe ist und wie weit die Werte innerhalb der Gruppe streuen. Ein einzelner schneller Spieler sagt wenig über die ganze Gruppe aus.</p>
+<h2 id="vom-land-zum-spielerprofil">Vom Land zum Spielerprofil</h2>
+<p>Auf der interaktiven Karte lässt sich das Spielerattribut wechseln. Ein weiteres Diagramm stellt die aktuelle Gesamtbewertung dem Potenzial gegenüber und erlaubt die Auswahl eines Landes. Für das Scouting beantworten die Ansichten unterschiedliche Fragen: Welche Länder fallen bei einem Attribut auf, und welche einzelnen Spieler haben Spielraum zwischen ihrem aktuellen Rating und ihrem Potenzial?</p>
+<p><a href="https://public.tableau.com/app/profile/matthias.diekmann/viz/Fifa23_Data/Story1"><img alt="Originalvorschau der interaktiven Länderkarte mit Attributauswahl" src="../assets/projekte/fifa-tableau/scouting.png" /></a></p>
+<p><a href="https://public.tableau.com/app/profile/matthias.diekmann/viz/Fifa23_Data/Story1">Interaktive FIFA-23-Story auf Tableau Public öffnen</a></p>
+<p>Die Bewertungen und Potenziale stammen aus FIFA 23. Im <a href="https://github.com/MatthiasDiekmann85/ds-fifa23-player-scouting#readme">Projekt-README</a> beschreibe ich auch den Vergleich von Gehalt, Gesamtbewertung und Entwicklungspotenzial. Für eine eigene Auswertung gibt es eine <a href="https://www.kaggle.com/datasets/cashncarry/fifa-23-complete-player-dataset">öffentliche Vergleichsfassung der Spielerdaten auf Kaggle</a>.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p>Matthias Diekmann — Data Science Portfolio</p>
+    <p>
+      <a href="https://github.com/MatthiasDiekmann85">GitHub</a> ·
+      <a href="../index.html#kontakt">Kontakt</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
