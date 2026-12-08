@@ -30,8 +30,7 @@ Screenshot und Tableau-Vorschaubilder sind unveränderte Kopien aus den Projekte
 ```text
 .
 ├── assets/
-│   ├── favicon/            Favicon-Satz aus dem Brand-Kit
-│   ├── logos/              Logovarianten aus dem Brand-Kit
+│   ├── favicon/            Webmanifest des persönlichen Portfolios
 │   ├── projekte/           beim Erzeugen uebernommene Ergebnisgrafiken
 │   ├── tokens/tokens.css   gepinnte Designtokens, nicht bearbeiten
 │   ├── site.css            Seitenstile, ausschliesslich semantische Tokens
@@ -64,12 +63,9 @@ damit GitHub Pages ohne Buildschritt ausliefern kann.
 
 ## Designsystem
 
-Verbindliche Quelle ist das Corporate Design von MD Decision Systems. Tokens und
-Assets sind gepinnte Kopien; Pin, Tokenverwendung und die eine dokumentierte
-Abweichung stehen in [docs/11_design-system.md](docs/11_design-system.md).
+Die verwendeten Designtokens und ihre Version sind in der
+[Designsystem-Dokumentation](docs/11_design-system.md) beschrieben.
 
 ## Lizenz
 
-Der Code dieser Site steht unter der MIT-Lizenz, siehe [LICENSE](LICENSE). Die
-Logo- und Favicon-Dateien gehoeren zum Corporate Design von MD Decision Systems
-und sind davon ausgenommen.
+Der Code dieser Site steht unter der [MIT-Lizenz](LICENSE).

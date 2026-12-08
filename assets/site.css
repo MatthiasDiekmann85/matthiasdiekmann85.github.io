@@ -73,11 +73,8 @@ a:hover { color: var(--text-link-hover); }
   display: flex; align-items: center; gap: var(--space-4);
   min-height: var(--space-16);
 }
-.site-header__logo { display: flex; align-items: center; }
-.site-header__logo img { height: var(--space-8); width: auto; display: block; }
-.site-header__logo .logo-dark { display: none; }
-[data-theme="dark"] .site-header__logo .logo-light { display: none; }
-[data-theme="dark"] .site-header__logo .logo-dark { display: block; }
+.site-header__home { color: var(--text-primary); font-weight: var(--fw-semibold); text-decoration: none; }
+.site-header__home:hover { text-decoration: underline; }
 
 .site-nav { margin-left: auto; display: flex; align-items: center; gap: var(--space-5); }
 .site-nav__links { display: flex; gap: var(--space-3); }

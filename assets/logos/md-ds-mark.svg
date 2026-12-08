@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 94" role="img" aria-label="MD Decision Systems Signet">
-  <title>MD Decision Systems (Signet)</title>
-  <!-- Mark only: three ascending signal bars, rounded tops, square bottoms on a shared baseline. -->
-  <path d="M0 94 V38 Q0 34 4 34 H12 Q16 34 16 38 V94 Z" fill="#1E4A7A"/>
-  <path d="M26 94 V22 Q26 18 30 18 H38 Q42 18 42 22 V94 Z" fill="#5FA8D3"/>
-  <path d="M52 94 V4 Q52 0 56 0 H64 Q68 0 68 4 V94 Z" fill="#FF8A3D"/>
-</svg>

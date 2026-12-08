@@ -41,8 +41,7 @@ def head(title, description, depth, theme_script=True):
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>%s</title>" % html.escape(title),
         '<meta name="description" content="%s">' % html.escape(description),
-        '<link rel="icon" href="%sassets/favicon/favicon.svg" type="image/svg+xml">' % up,
-        '<link rel="apple-touch-icon" href="%sassets/favicon/apple-touch-icon.png">' % up,
+        '<link rel="icon" href="data:,">',
         '<link rel="manifest" href="%sassets/favicon/site.webmanifest">' % up,
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -71,10 +70,7 @@ def header(depth, active):
         return '<a href="%s"%s>%s</a>' % (href, cur, label)
     return """<header class="site-header">
   <div class="shell site-header__inner">
-    <a class="site-header__logo" href="{up}index.html" aria-label="Startseite des Portfolios">
-      <img class="logo-light" src="{up}assets/logos/md-ds-logo.svg" alt="MD Decision Systems">
-      <img class="logo-dark" src="{up}assets/logos/md-ds-logo-dark.svg" alt="MD Decision Systems">
-    </a>
+    <a class="site-header__home" href="{up}index.html" aria-label="Matthias Diekmann – zur Startseite">Matthias Diekmann</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <span class="site-nav__links">{links}</span>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">

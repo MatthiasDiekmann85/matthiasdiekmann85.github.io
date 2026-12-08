@@ -9,10 +9,8 @@ Repository sind gepinnte Kopien und niemals die Quelle.
 | Artefakt | Quelle im Brand-Kit | Ziel hier |
 |---|---|---|
 | Designtokens | `tokens/tokens.css` | `assets/tokens/tokens.css` |
-| Logo hell | `assets/logos/md-ds-logo.svg` | `assets/logos/md-ds-logo.svg` |
-| Logo dunkel | `assets/logos/md-ds-logo-dark.svg` | `assets/logos/md-ds-logo-dark.svg` |
-| Signet | `assets/logos/md-ds-mark.svg` | `assets/logos/md-ds-mark.svg` |
-| Favicon-Satz | `assets/favicon/` | `assets/favicon/` |
+
+Das Bewerbungsportfolio verwendet den Namen Matthias Diekmann als Link zur Startseite.
 
 **Pin der Tokendatei:** SHA-256
 `e21a49b1e9af9393f2ea9af1d4177b8ca66c9d0654eb0ad21b33c36cce02c1f2`
