@@ -100,18 +100,65 @@
 │   └── weitere aggregierte Modellvergleiche
 ├── tests/
 │   └── test_repository_contract.py
-└── requirements.txt
+├── .python-version
+├── pyproject.toml
+└── uv.lock
 </code></pre>
 <p>Das Notebook ist der vollständig ausgeführte finale Projektstand. Rohdaten und zeilenweise Vorhersagen sind aus Lizenz- und Datenschutzgründen nicht enthalten.</p>
 <h2 id="ausführen">Ausführen</h2>
-<p>Die reproduzierbare Referenzumgebung des finalen Runs war Python 3.12.12 mit den in <a href="https://github.com/MatthiasDiekmann85/ds-disaster-tweet-classification/blob/main/requirements.txt">requirements.txt</a> dokumentierten Kernbibliotheken.</p>
-<pre><code class="language-bash">python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+<p>Die Versionsausgabe im finalen Colab-Notebook belegt Python und vier Kernbibliotheken. Für Matplotlib enthält die Ausgabe keine Versionsnummer.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Komponente</th>
+<th>Version</th>
+<th>Herkunft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.12.12</td>
+<td>belegt</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>2.0.2</td>
+<td>belegt</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>2.2.2</td>
+<td>belegt</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.6.1</td>
+<td>belegt</td>
+</tr>
+<tr>
+<td>NLTK</td>
+<td>3.9.1</td>
+<td>belegt</td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td>3.10.0</td>
+<td>Näherung</td>
+</tr>
+</tbody>
+</table></div>
+<p>uv installiert Python 3.12.12 in seiner gemeinsamen Ablage und erstellt die Projektumgebung aus dem Lockfile.</p>
+<pre><code class="language-bash">uv python install 3.12.12
+uv sync --locked
 </code></pre>
-<p>Das Notebook verwendet die Colab-Dateiauswahl. Für eine erneute Ausführung:</p>
+<p>Den lokalen Jupyter-Kernel registrieren und die Lesetests ausführen.</p>
+<pre><code class="language-bash">uv run --locked python -m ipykernel install --user --name ds-nlp-projekt --display-name &quot;DS NLP Projekt (Python 3.12.12)&quot;
+uv run --locked python -B -m unittest discover -s tests -v
+</code></pre>
+<p>Die erste Codezelle verwendet <code>google.colab.files</code> für die Dateiauswahl. Für einen vollständigen Lauf in Colab benötigt NLTK die Ressourcen <code>punkt</code>, <code>punkt_tab</code>, <code>stopwords</code>, <code>wordnet</code> und <code>omw-1.4</code>.</p>
 <ol>
-<li>Das Notebook in Google Colab öffnen.</li>
+<li>Eine Kopie des Notebooks in Google Colab öffnen.</li>
 <li>Den offiziellen Kaggle-Datensatz herunterladen.</li>
 <li>Beim Datei-Dialog <code>train.csv</code> auswählen.</li>
 <li>Alle Zellen von oben nach unten ausführen.</li>

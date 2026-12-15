@@ -145,23 +145,76 @@
 │   └── zwei aggregierte Ergebnisgrafiken
 ├── tests/
 │   └── test_repository_contract.py
-└── requirements.txt
+├── .python-version
+├── pyproject.toml
+└── uv.lock
 </code></pre>
 <h2 id="installation-und-ausführung">Installation und Ausführung</h2>
-<p>Als kompatible Portfolio-Referenzumgebung ist Python 3.12 mit festgehaltenen Kernbibliotheken vorgesehen.</p>
-<pre><code class="language-powershell">python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+<p>Die finalen Kursnotebooks nennen Python 3 als Kernel. Patchversion und Bibliotheksversionen sind dort offen. Die lokale Umgebung verwendet folgende Näherungen.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Komponente</th>
+<th>Version</th>
+<th>Einordnung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.11.16</td>
+<td>Näherung für den Kurszeitraum</td>
+</tr>
+<tr>
+<td>matplotlib</td>
+<td>3.9.2</td>
+<td>Näherung aus der bisherigen Projektkonfiguration</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>2.0.2</td>
+<td>Näherung aus der bisherigen Projektkonfiguration</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>2.2.2</td>
+<td>Näherung aus der bisherigen Projektkonfiguration</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.6.1</td>
+<td>Näherung aus der bisherigen Projektkonfiguration</td>
+</tr>
+<tr>
+<td>seaborn</td>
+<td>0.13.2</td>
+<td>Näherung aus der bisherigen Projektkonfiguration</td>
+</tr>
+<tr>
+<td>ipykernel</td>
+<td>6.29.5</td>
+<td>Näherung für die lokale Kernelregistrierung</td>
+</tr>
+<tr>
+<td>nbclient</td>
+<td>0.10.2</td>
+<td>Näherung für lokale Notebook-Prüfläufe</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mit uv die Projektumgebung aus der Sperrdatei einrichten und den Kernel für Jupyter registrieren.</p>
+<pre><code class="language-powershell">uv sync --locked
+uv run --locked python -m ipykernel install --user --name ds_machinelearning_projekt --display-name &quot;DS_MachineLearning_Projekt (Python 3.11.16)&quot;
 </code></pre>
 <p>Für eine lokale Ausführung:</p>
 <ol>
-<li>Die benötigte Datei gemäß <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">Datenhinweis</a> als <code>data/vehicle.csv</code> bereitstellen.</li>
-<li>Jupyter oder die Notebook-Unterstützung einer IDE verwenden.</li>
-<li>Das jeweilige Notebook aus dem Ordner <code>notebooks</code> öffnen und nur bei passender Datenbasis vollständig ausführen.</li>
+<li>Außerhalb des Projekts einen Arbeitsordner mit den Unterordnern <code>notebooks/</code> und <code>data/</code> anlegen. Die Notebook-Kopien unter <code>notebooks/</code> ablegen und die passende Datei gemäß <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">Datenhinweis</a> als <code>data/vehicle.csv</code> bereitstellen.</li>
+<li>In Jupyter oder der IDE die Notebook-Kopie öffnen und den Kernel <code>DS_MachineLearning_Projekt (Python 3.11.16)</code> auswählen.</li>
+<li>Die Kopie mit ihrem Notebook-Ordner als Arbeitsverzeichnis ausführen.</li>
 </ol>
 <p>Die veröffentlichten Ergebnisdateien wurden nicht durch einen neuen Lauf erzeugt, sondern ausschließlich aus den gespeicherten Ausgaben der finalen Notebooks abgeleitet.</p>
 <p>Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:</p>
-<pre><code class="language-powershell">python -m unittest discover -s tests -v
+<pre><code class="language-powershell">uv run --locked python -B -m unittest discover -s tests -v
 </code></pre>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>

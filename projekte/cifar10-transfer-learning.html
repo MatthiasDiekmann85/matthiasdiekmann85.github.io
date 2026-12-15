@@ -111,18 +111,74 @@
 │   └── model_summary.txt
 ├── tests/
 │   └── test_repository_contract.py
-├── requirements.txt
+├── .python-version
+├── pyproject.toml
+├── uv.lock
 ├── .gitignore
 └── .gitattributes
 </code></pre>
 <h2 id="installation-und-ausführung">Installation und Ausführung</h2>
-<p>Die Referenzausführung nutzte Python 3.12.12 und TensorFlow 2.19.0. Die Kernabhängigkeiten lassen sich lokal installieren:</p>
-<pre><code class="language-powershell">python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+<p>Im Projektordner Python 3.12.12 in der gemeinsamen uv-Ablage bereitstellen und die Projektumgebung aus der Lockdatei einrichten.</p>
+<pre><code class="language-powershell">uv python install 3.12.12
+uv sync --locked
 </code></pre>
-<p>Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner <code>/content</code>; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.</p>
+<p>Die gespeicherten Ergebnisse prüfen und den Kernel für Jupyter oder VS Code registrieren.</p>
+<pre><code class="language-powershell">uv run --locked python -B -m unittest discover -s tests -v
+uv run --locked python -m ipykernel install --user --name ds-computervision-projekt --display-name &quot;DS_ComputerVision_Projekt (Python 3.12.12)&quot;
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Komponente</th>
+<th>Version</th>
+<th>Herkunft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.12.12</td>
+<td>belegt, Versionsausgabe im Notebook</td>
+</tr>
+<tr>
+<td>TensorFlow</td>
+<td>2.19.0</td>
+<td>belegt, Versionsausgabe im Notebook</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>2.0.2</td>
+<td>Näherung</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>2.2.2</td>
+<td>Näherung</td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td>3.10.0</td>
+<td>Näherung</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.6.1</td>
+<td>Näherung</td>
+</tr>
+<tr>
+<td>ipykernel (Entwicklung)</td>
+<td>6.17.1</td>
+<td>Näherung</td>
+</tr>
+<tr>
+<td>nbclient (Entwicklung)</td>
+<td>0.10.4</td>
+<td>Näherung</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Näherungen stammen aus der <a href="https://github.com/googlecolab/backend-info/blob/bd8aaa4580401a7fbf96a52fab5a7acf96f50b73/pip-freeze.txt">Paketliste der Colab-Laufzeit 2026.01</a>, deren Python- und TensorFlow-Versionen dem dokumentierten Lauf entsprechen.</p>
+<p>Für einen erneuten Lauf eine Kopie des Notebooks verwenden. Die erste Codezelle importiert <code>google.colab.files</code>. Weitere Zellen lesen und schreiben unter <code>/content</code>. Der vollständige Ablauf setzt Google Colab voraus. Keras lädt CIFAR-10 beim ersten Datenzugriff herunter. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
 <li>Der dokumentierte Lauf verwendet nur 10.000 von 50.000 Trainingsbildern und genau einen Seed.</li>
