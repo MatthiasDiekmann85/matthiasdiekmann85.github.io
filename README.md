@@ -37,8 +37,7 @@ Screenshot und Tableau-Vorschaubilder sind unveränderte Kopien aus den Projekte
 │   └── site.js             Themenumschaltung
 ├── build/
 │   ├── generate.py         Generator: READMEs zu Projektseiten
-│   ├── projects.json       Projektregister mit Kachelkennzahl je Projekt
-│   └── requirements.txt    Build-Abhaengigkeit
+│   └── projects.json       Projektregister mit Kachelkennzahl je Projekt
 ├── docs/
 │   └── 11_design-system.md Tokenpin, Tokenverwendung, dokumentierte Abweichung
 ├── projekte/               erzeugte Projektseiten
@@ -52,8 +51,8 @@ Der Generator liest die READMEs aus den Projektordnern neben diesem Repository.
 Die Pfade stehen je Projekt als `source` in `build/projects.json`.
 
 ```powershell
-python -m pip install -r build/requirements.txt
-python build/generate.py
+uv sync --locked
+uv run --locked python build/generate.py
 ```
 
 Das Skript uebernimmt dabei die in den READMEs referenzierten Ergebnisgrafiken,
