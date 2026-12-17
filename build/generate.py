@@ -248,9 +248,6 @@ def index_page(projects):
         '<p class="hero__lead">In meinen Projekten untersuche ich '
         'unter anderem, wie sich Absatz vorhersagen lässt, wo Rabatte Verluste verursachen '
         'und wie zuverlässig Modelle Texte und Bilder klassifizieren.</p>',
-        '<p class="hero__actions">'
-        '<a class="button button--primary" href="#projekte">Projekte ansehen</a>'
-        "</p>",
         "</div>",
         "</section>",
         '<section class="section shell" id="projekte">',
