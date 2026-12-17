@@ -1,9 +1,7 @@
 # Data Analyst Portfolio
 
-Die Portfolio-Site von Matthias Diekmann stellt acht Data-Science-Projekte vor.
-Die fertig erzeugte [Startseite](index.html) lässt sich lokal im Browser öffnen.
-Die öffentliche Freischaltung über GitHub Pages erfolgt nach der gemeinsamen
-Freigabe der Projekt-Repositories und der Site.
+Auf meiner Portfolio-Site stelle ich acht Data-Science-Projekte vor:
+[matthiasdiekmann85.github.io](https://matthiasdiekmann85.github.io)
 
 ## Grundsatz
 
