@@ -3,13 +3,6 @@
 Auf meiner Portfolio-Site stelle ich acht Data-Science-Projekte vor:
 [matthiasdiekmann85.github.io](https://matthiasdiekmann85.github.io)
 
-## Grundsatz
-
-Fünf Projektseiten werden aus den READMEs der Projektrepositories erzeugt.
-Für die drei Fallstudien in `build/fallstudien/` dienen der vorhandene Time-Series-Projektstand,
-die FIFA-Arbeitsmappe und die gemeinsame Unicorn-Präsentation als Quellen.
-Screenshot und Tableau-Vorschaubilder sind unveränderte Kopien aus den Projekten.
-
 ## Projekte
 
 | Projekt | Repository oder Fallstudie |
@@ -30,14 +23,14 @@ Screenshot und Tableau-Vorschaubilder sind unveränderte Kopien aus den Projekte
 ├── assets/
 │   ├── favicon/            Webmanifest des persönlichen Portfolios
 │   ├── projekte/           beim Erzeugen uebernommene Ergebnisgrafiken
-│   ├── tokens/tokens.css   gepinnte Designtokens, nicht bearbeiten
+│   ├── tokens/tokens.css   Designtokens
 │   ├── site.css            Seitenstile, ausschliesslich semantische Tokens
 │   └── site.js             Themenumschaltung
 ├── build/
 │   ├── generate.py         Generator: READMEs zu Projektseiten
 │   └── projects.json       Projektregister mit Kachelkennzahl je Projekt
 ├── docs/
-│   └── 11_design-system.md Tokenpin, Tokenverwendung, dokumentierte Abweichung
+│   └── 11_design-system.md Designsystem
 ├── projekte/               erzeugte Projektseiten
 ├── index.html              erzeugte Einstiegsseite
 └── .nojekyll
@@ -57,11 +50,6 @@ Das Skript uebernimmt dabei die in den READMEs referenzierten Ergebnisgrafiken,
 schreibt repository-relative Verweise auf GitHub um und erzeugt `index.html`
 sowie die Seiten unter `projekte/`. Erzeugte Dateien werden mit eingecheckt,
 damit GitHub Pages ohne Buildschritt ausliefern kann.
-
-## Designsystem
-
-Die verwendeten Designtokens und ihre Version sind in der
-[Designsystem-Dokumentation](docs/11_design-system.md) beschrieben.
 
 ## Lizenz
 
