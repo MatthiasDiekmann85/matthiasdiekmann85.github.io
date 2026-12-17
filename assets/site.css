@@ -224,6 +224,7 @@ a:hover { color: var(--text-link-hover); }
 .readme th, .readme td {
   text-align: left; padding: var(--space-3) var(--space-4);
   border-bottom: var(--border-hairline) solid var(--app-line-soft);
+  overflow-wrap: normal;
 }
 .readme th { color: var(--text-primary); font-weight: var(--fw-semibold); background: var(--surface-sunken); }
 .readme td { color: var(--text-secondary); }
