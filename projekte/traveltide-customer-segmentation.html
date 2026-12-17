@@ -142,7 +142,7 @@
 <p>Die statistische Modellselektion spricht für drei Cluster. Im Projekt wurde dennoch eine Fünf-Cluster-Lösung gewählt, um differenziertere Bonus- und Marketinghypothesen abzuleiten. Der fachliche Gewinn an Granularität geht mit geringerer Trennschärfe und einem sehr kleinen, ausgabenstarken Cluster einher. Die Segmentierung ist deshalb als explorative Entscheidungsgrundlage zu verstehen.</p>
 <p><img alt="Silhouette-Score für k = 3 bis 10" src="../assets/projekte/traveltide-customer-segmentation/model_selection_silhouette.png" /></p>
 <h2 id="bonusprogramm">Bonusprogramm</h2>
-<p>Die passenden Phase‑7‑Exporte bestätigen für alle 5.998 Kund:innen dieselben Clusterzuordnungen wie der gespeicherte finale Notebook-Lauf. Auch die Perk-Zuordnung ist zeilenweise konsistent:</p>
+<p>Jedem Cluster ist ein Vorteil zugeordnet:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -173,7 +173,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Die vollständigen Nutzer- und Perk-Exporte werden nicht veröffentlicht, weil für den Kursdatensatz keine Weitergabeerlaubnis besteht. Der <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation/blob/main/results/consistency_report.json">Konsistenzbericht</a> hält Quell-Hashes, Zeilenzahlen, Clustergrößen und alle ausgeführten Zuordnungsprüfungen maschinenlesbar fest.</p>
+<p>Die vollständigen Nutzer- und Perk-Exporte werden nicht veröffentlicht, weil für den Kursdatensatz keine Weitergabeerlaubnis besteht.</p>
 <h2 id="methodik">Methodik</h2>
 <ol>
 <li>Aktive Kohorte mit mehr als sieben Sessions seit dem 4. Januar 2023 per SQL bilden.</li>
@@ -189,7 +189,7 @@
 <p><img alt="Kumulative erklärte Varianz der PCA" src="../assets/projekte/traveltide-customer-segmentation/pca_explained_variance.png" /></p>
 <h2 id="datenquelle">Datenquelle</h2>
 <p>TravelTide ist eine fiktive Lernfallstudie aus einem Masterschool-Mastery-Projekt. Die <a href="https://fs.masterschool.com/hubfs/Data%20SYLLABUS%20Feb2023.pdf">öffentliche Programmbeschreibung</a> beschreibt Mastery-Projekte als praktische Portfolioarbeiten, stellt für diesen konkreten Datensatz jedoch keine öffentliche Downloadquelle oder Weitergabelizenz bereit.</p>
-<p>Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenweisen Nutzer-, Cluster- und Perk-Dateien. Das benötigte Schema, die geprüften Quellartefakte, ihre Hashes und Hinweise zur autorisierten Ausführung sind in <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<p>Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenweisen Nutzer-, Cluster- und Perk-Dateien. Das benötigte Schema, die geprüften Quellartefakte, ihre Hashes und Hinweise zur Ausführung sind in <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
 ├── .github/
@@ -226,53 +226,7 @@ uv run --locked python -m ipykernel install --user --name ds_mastery_projekt --d
 uv run --locked jupyter lab
 </code></pre>
 <p>Für die Ausführung einer Arbeitskopie in JupyterLab den Kernel <strong>TravelTide (Python 3.12.10)</strong> wählen. Die Projektpakete sind in <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation/blob/main/pyproject.toml">pyproject.toml</a> deklariert, die vollständige Auflösung steht in <a href="https://github.com/MatthiasDiekmann85/ds-traveltide-customer-segmentation/blob/main/uv.lock">uv.lock</a>.</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Einordnung</th>
-<th>Versionen</th>
-<th>Grundlage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Belegt</td>
-<td>Python 3.12</td>
-<td>Interpreterpfad und Wheel-Kennung in der gespeicherten Installationsausgabe</td>
-</tr>
-<tr>
-<td>Belegt</td>
-<td>Cartopy 0.25.0, GeoPandas 1.1.1, Matplotlib 3.10.0, NumPy 2.0.2, pandas 2.2.2, Shapely 2.1.2</td>
-<td>Installationsausgabe im finalen Notebook</td>
-</tr>
-<tr>
-<td>Belegt</td>
-<td>certifi 2025.11.12, contourpy 1.3.3, cycler 0.12.1, fonttools 4.60.1, kiwisolver 1.4.9, packaging 25.0, Pillow 11.3.0, pyogrio 0.11.1, pyparsing 3.2.5, pyproj 3.7.2, pyshp 3.0.2.post1, python-dateutil 2.9.0.post0, pytz 2025.2, six 1.17.0, tzdata 2025.2</td>
-<td>Indirekte Abhängigkeiten aus derselben Ausgabe</td>
-</tr>
-<tr>
-<td>Näherung</td>
-<td>Python 3.12.10</td>
-<td>Verfügbare Patchversion der belegten Python-Reihe</td>
-</tr>
-<tr>
-<td>Näherung</td>
-<td>branca 0.8.2, folium 0.20.0, python-dotenv 1.2.1, scikit-learn 1.6.1, seaborn 0.13.2, SQLAlchemy 2.0.44</td>
-<td><a href="https://github.com/googlecolab/backend-info/blob/13d109b4d620064091ad13c8257aafcf681f5bef/pip-freeze.txt">Öffentliche Colab-Paketliste vom November 2025</a></td>
-</tr>
-<tr>
-<td>Näherung</td>
-<td>psycopg2-binary 2.9.11</td>
-<td>Zeitgenössische Version der im Notebook ungepinnt installierten 2.9-Reihe</td>
-</tr>
-<tr>
-<td>Näherung</td>
-<td>JupyterLab 4.3.4, ipykernel 6.29.5, nbclient 0.10.2</td>
-<td>Lokal verfügbare Werkzeugversionen für die Arbeit mit Notebook-Kopien</td>
-</tr>
-</tbody>
-</table></div>
-<p>Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindungszelle folgende Umgebungsvariablen:</p>
+<p>Für den Datenbankzugriff erwartet das Notebook folgende Umgebungsvariablen:</p>
 <ul>
 <li><code>TT_DB_USER</code></li>
 <li><code>TT_DB_HOST</code></li>
@@ -280,8 +234,7 @@ uv run --locked jupyter lab
 <li><code>TT_DB_PASSWORD</code></li>
 <li>optional <code>TT_DB_SSLMODE</code> mit dem Standard <code>require</code></li>
 </ul>
-<p>Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen.</p>
-<p>Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:</p>
+<p>Die Tests benötigen nur die Python-Standardbibliothek:</p>
 <pre><code class="language-bash">uv run --locked python -B -m unittest discover -s tests -v
 </code></pre>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>

@@ -99,7 +99,7 @@
 <p><img alt="Confusion Matrices der vier überwachten Modelle" src="../assets/projekte/vehicle-silhouette-classification/supervised_confusion_matrices.png" /></p>
 <p>K-Means erreicht bei <code>k=3</code> den höchsten gespeicherten Silhouette-Score. Die Clustergrößen <code>233</code>, <code>435</code> und <code>8</code> zeigen jedoch, dass die unüberwachte Struktur deutlich unausgewogener ist als die bekannten Fahrzeugklassen. DBSCAN bildet bei den geprüften Parametern nur zwei Cluster und markiert rund 10,8 % der Trainingspunkte als Rauschen.</p>
 <p><img alt="Silhouette-Scores der geprüften K-Means-Modelle" src="../assets/projekte/vehicle-silhouette-classification/kmeans_silhouette_scores.png" /></p>
-<p>Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/tree/main/results">results</a>.</p>
+<p>Alle Kennzahlen, Parameter und Confusion Matrices stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/tree/main/results">results</a>.</p>
 <h2 id="methodik">Methodik</h2>
 <h3 id="gemeinsame-vorbereitung">Gemeinsame Vorbereitung</h3>
 <ol>
@@ -124,7 +124,7 @@
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Grundlage ist der UCI-Datensatz <a href="https://archive.ics.uci.edu/dataset/149/statlog%2Bvehicle%2Bsilhouettes">Statlog (Vehicle Silhouettes)</a>, DOI <code>10.24432/C5HG6N</code>, von Pete Mowforth und Barry Shepherd. UCI veröffentlicht ihn unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Die im Projektlauf verwendete <code>vehicle.csv</code> enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte <code>class</code>.</p>
-<p>Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
+<p>Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in <a href="https://github.com/MatthiasDiekmann85/ds-vehicle-silhouette-classification/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
 ├── .github/
@@ -150,59 +150,7 @@
 └── uv.lock
 </code></pre>
 <h2 id="installation-und-ausführung">Installation und Ausführung</h2>
-<p>Die finalen Kursnotebooks nennen Python 3 als Kernel. Patchversion und Bibliotheksversionen sind dort offen. Die lokale Umgebung verwendet folgende Näherungen.</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Komponente</th>
-<th>Version</th>
-<th>Einordnung</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Python</td>
-<td>3.11.16</td>
-<td>Näherung für den Kurszeitraum</td>
-</tr>
-<tr>
-<td>matplotlib</td>
-<td>3.9.2</td>
-<td>Näherung aus der bisherigen Projektkonfiguration</td>
-</tr>
-<tr>
-<td>NumPy</td>
-<td>2.0.2</td>
-<td>Näherung aus der bisherigen Projektkonfiguration</td>
-</tr>
-<tr>
-<td>pandas</td>
-<td>2.2.2</td>
-<td>Näherung aus der bisherigen Projektkonfiguration</td>
-</tr>
-<tr>
-<td>scikit-learn</td>
-<td>1.6.1</td>
-<td>Näherung aus der bisherigen Projektkonfiguration</td>
-</tr>
-<tr>
-<td>seaborn</td>
-<td>0.13.2</td>
-<td>Näherung aus der bisherigen Projektkonfiguration</td>
-</tr>
-<tr>
-<td>ipykernel</td>
-<td>6.29.5</td>
-<td>Näherung für die lokale Kernelregistrierung</td>
-</tr>
-<tr>
-<td>nbclient</td>
-<td>0.10.2</td>
-<td>Näherung für lokale Notebook-Prüfläufe</td>
-</tr>
-</tbody>
-</table></div>
-<p>Mit uv die Projektumgebung aus der Sperrdatei einrichten und den Kernel für Jupyter registrieren.</p>
+<p>Mit uv die Projektumgebung einrichten und den Kernel für Jupyter registrieren.</p>
 <pre><code class="language-powershell">uv sync --locked
 uv run --locked python -m ipykernel install --user --name ds_machinelearning_projekt --display-name &quot;DS_MachineLearning_Projekt (Python 3.11.16)&quot;
 </code></pre>
@@ -212,7 +160,6 @@ uv run --locked python -m ipykernel install --user --name ds_machinelearning_pro
 <li>In Jupyter oder der IDE die Notebook-Kopie öffnen und den Kernel <code>DS_MachineLearning_Projekt (Python 3.11.16)</code> auswählen.</li>
 <li>Die Kopie mit ihrem Notebook-Ordner als Arbeitsverzeichnis ausführen.</li>
 </ol>
-<p>Die veröffentlichten Ergebnisdateien wurden nicht durch einen neuen Lauf erzeugt, sondern ausschließlich aus den gespeicherten Ausgaben der finalen Notebooks abgeleitet.</p>
 <p>Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:</p>
 <pre><code class="language-powershell">uv run --locked python -B -m unittest discover -s tests -v
 </code></pre>

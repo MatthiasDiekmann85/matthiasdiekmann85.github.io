@@ -109,8 +109,6 @@
 <li>Histogramm, Balken-, Streu- und Boxplot erstellen.</li>
 <li>Pearson-, Spearman- und Kendall-Korrelationen vergleichen.</li>
 </ol>
-<h2 id="modellwahl">Modellwahl</h2>
-<p>Das Projekt trainiert bewusst <strong>kein Vorhersagemodell</strong>. Ziel ist eine explorative Datenanalyse, nicht Preisprognose oder Kausalinferenz. Gruppenanalysen und drei Korrelationsmaße sind für diese Fragestellung transparenter als ein zusätzliches Modell ohne saubere Holdout-Strategie und fachlich definierte Zielmetrik.</p>
 <h2 id="interpretation-und-trade-offs">Interpretation und Trade-offs</h2>
 <ul>
 <li>Motorleistung und MSRP zeigen einen starken positiven Zusammenhang. Die Differenz zwischen Pearson (<code>0,65</code>) und Spearman (<code>0,83</code>) stützt die im Notebook beschriebene nichtlineare Preissteigerung.</li>
@@ -119,7 +117,7 @@
 <li>Die Median-Imputation für fehlende Leistungswerte hält alle Zeilen im Datensatz, kann aber Streuung und Korrelationen glätten.</li>
 <li>Die Analyse belässt Duplikate im Datensatz. Dadurch können häufig wiederholte Fahrzeugvarianten gruppierte Ergebnisse stärker gewichten.</li>
 </ul>
-<p>Die vollständigen aggregierten Tabellen stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/tree/main/results">results</a>. Die Diagramme wurden unverändert aus den gespeicherten Notebook-Ausgaben extrahiert.</p>
+<p>Die vollständigen aggregierten Tabellen stehen unter <a href="https://github.com/MatthiasDiekmann85/ds-car-msrp-analysis/tree/main/results">results</a>.</p>
 <p><img alt="Durchschnittlicher MSRP nach Fahrzeuggröße" src="../assets/projekte/car-msrp-analysis/average_msrp_by_vehicle_size.png" /></p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
@@ -148,68 +146,6 @@
     └── test_repository_contract.py
 </code></pre>
 <h2 id="installation-und-ausführung">Installation und Ausführung</h2>
-<p>Die Projektumgebung verwendet Python <strong>3.11.16</strong>. Beide Kursnotebooks nennen im Kernel nur „Python 3“. Die genaue Version ist daher eine Näherung für den Kurszeitraum.</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Komponente</th>
-<th>Version</th>
-<th>Beleg oder Näherung</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Python</td>
-<td>3.11.16</td>
-<td>Näherung für Term 05</td>
-</tr>
-<tr>
-<td>pandas</td>
-<td>2.2.2</td>
-<td>Belegt durch die Versionsausgabe in der Aufgabenstellung</td>
-</tr>
-<tr>
-<td>NumPy</td>
-<td>2.0.2</td>
-<td>Belegt durch dieselbe Versionsausgabe</td>
-</tr>
-<tr>
-<td>Seaborn</td>
-<td>0.13.2</td>
-<td>Belegt durch dieselbe Versionsausgabe</td>
-</tr>
-<tr>
-<td>Matplotlib</td>
-<td>3.10.0</td>
-<td>Belegt durch die PNG-Metadaten der gespeicherten Abbildungen</td>
-</tr>
-<tr>
-<td>IPython</td>
-<td>8.30.0</td>
-<td>Näherung aus der lokalen Vergleichsumgebung für den Notebook-Import <code>display</code></td>
-</tr>
-<tr>
-<td>SciPy</td>
-<td>1.15.3</td>
-<td>Näherung aus der lokalen Vergleichsumgebung für die Rangkorrelationen</td>
-</tr>
-<tr>
-<td>PyMuPDF</td>
-<td>1.27.2.3</td>
-<td>Belegt durch den bestehenden PDF-Vertragstest</td>
-</tr>
-<tr>
-<td>ipykernel</td>
-<td>6.29.5</td>
-<td>Belegter lokaler Werkzeugstand für den Projektkernel</td>
-</tr>
-<tr>
-<td>nbclient</td>
-<td>0.10.2</td>
-<td>Belegter lokaler Werkzeugstand für die Prüfung von Notebook-Kopien</td>
-</tr>
-</tbody>
-</table></div>
 <p>Mit uv die gesperrten Abhängigkeiten installieren, den Kernel registrieren und die Lesetests starten:</p>
 <pre><code class="language-powershell">uv sync --locked
 uv run --locked python -m ipykernel install --user --name ds-pythonda-projekt --display-name &quot;DS_PythonDA_Projekt (Python 3.11.16)&quot;

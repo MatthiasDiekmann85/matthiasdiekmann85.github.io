@@ -84,7 +84,6 @@
 <h2 id="datenquelle">Datenquelle</h2>
 <p>Verwendet wurde <a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10 von Alex Krizhevsky, Vinod Nair und Geoffrey Hinton</a>. Die <a href="https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data">TensorFlow-API</a> liefert 50.000 Trainings- und 10.000 Testbilder samt Labels.</p>
 <p>Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in <a href="https://github.com/MatthiasDiekmann85/ds-cifar10-transfer-learning/blob/main/data/README.md">data/README.md</a> dokumentiert.</p>
-<p>Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von einer Weitergabe der CIFAR-10-Rohbilder getrennt.</p>
 <h2 id="projektstruktur">Projektstruktur</h2>
 <pre><code class="language-text">.
 ├── .github/
@@ -126,58 +125,6 @@ uv sync --locked
 <pre><code class="language-powershell">uv run --locked python -B -m unittest discover -s tests -v
 uv run --locked python -m ipykernel install --user --name ds-computervision-projekt --display-name &quot;DS_ComputerVision_Projekt (Python 3.12.12)&quot;
 </code></pre>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Komponente</th>
-<th>Version</th>
-<th>Herkunft</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Python</td>
-<td>3.12.12</td>
-<td>belegt, Versionsausgabe im Notebook</td>
-</tr>
-<tr>
-<td>TensorFlow</td>
-<td>2.19.0</td>
-<td>belegt, Versionsausgabe im Notebook</td>
-</tr>
-<tr>
-<td>NumPy</td>
-<td>2.0.2</td>
-<td>Näherung</td>
-</tr>
-<tr>
-<td>pandas</td>
-<td>2.2.2</td>
-<td>Näherung</td>
-</tr>
-<tr>
-<td>Matplotlib</td>
-<td>3.10.0</td>
-<td>Näherung</td>
-</tr>
-<tr>
-<td>scikit-learn</td>
-<td>1.6.1</td>
-<td>Näherung</td>
-</tr>
-<tr>
-<td>ipykernel (Entwicklung)</td>
-<td>6.17.1</td>
-<td>Näherung</td>
-</tr>
-<tr>
-<td>nbclient (Entwicklung)</td>
-<td>0.10.4</td>
-<td>Näherung</td>
-</tr>
-</tbody>
-</table></div>
-<p>Die Näherungen stammen aus der <a href="https://github.com/googlecolab/backend-info/blob/bd8aaa4580401a7fbf96a52fab5a7acf96f50b73/pip-freeze.txt">Paketliste der Colab-Laufzeit 2026.01</a>, deren Python- und TensorFlow-Versionen dem dokumentierten Lauf entsprechen.</p>
 <p>Für einen erneuten Lauf eine Kopie des Notebooks verwenden. Die erste Codezelle importiert <code>google.colab.files</code>. Weitere Zellen lesen und schreiben unter <code>/content</code>. Der vollständige Ablauf setzt Google Colab voraus. Keras lädt CIFAR-10 beim ersten Datenzugriff herunter. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.</p>
 <h2 id="grenzen-und-nächste-schritte">Grenzen und nächste Schritte</h2>
 <ul>
