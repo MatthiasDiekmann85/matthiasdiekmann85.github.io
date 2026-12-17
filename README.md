@@ -50,7 +50,3 @@ Das Skript uebernimmt dabei die in den READMEs referenzierten Ergebnisgrafiken,
 schreibt repository-relative Verweise auf GitHub um und erzeugt `index.html`
 sowie die Seiten unter `projekte/`. Erzeugte Dateien werden mit eingecheckt,
 damit GitHub Pages ohne Buildschritt ausliefern kann.
-
-## Lizenz
-
-Der Code dieser Site steht unter der [MIT-Lizenz](LICENSE).
